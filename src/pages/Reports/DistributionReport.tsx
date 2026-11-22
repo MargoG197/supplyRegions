@@ -3,7 +3,7 @@ import { mergePhotos } from "@/shared/utils/helperFunctions";
 import { TabPageLayout } from "@/shared/layouts/TabPageLayout";
 // import { useNavigate } from "react-router-dom";
 // import { PATHS } from "@/paths";
-import { YellowInfoBox } from "@/shared/ui/YellowInfoBox";
+import { YellowInfoBox } from "@/shared/ui/InfoBox";
 import { FormInput } from "@/shared/ui/Form/FormInput";
 import { formatDateInput } from "@/lib/formatDate";
 import { StockInfo } from "@/shared/ui/StockInfo";

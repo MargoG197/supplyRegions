@@ -1,18 +1,20 @@
+import { ReactNode } from 'react';
 import Arrow_left from '~assets/icons/chevron.left.svg?react';
 
 interface SubHeaderProps {
-  title: string;
+  title: ReactNode;
   onClose: (isClosed: boolean) => void;
+  showOnBack?: boolean
 }
 
-export const SubHeader = ({ title, onClose }: SubHeaderProps) => {
+export const SubHeader = ({ title, onClose, showOnBack = true }: SubHeaderProps) => {
   return (
     <div className="relative bg-light-gray-white h-14.5 flex items-center pt-2.5 gap-13.5 px-4 min-h-15 text-light-gray-black dark:bg-light-gray-7-logo w-full">
-      <Arrow_left
+      {showOnBack && <Arrow_left
         role="button"
         className="dark:fill-light-gray-2 fill-light-gray-black cursor-pointer "
         onClick={() => onClose(false)}
-      />
+      />} 
       
       {/* Заголовок. 
           absolute + inset-0 + flex justify-center items-center 

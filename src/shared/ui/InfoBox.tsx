@@ -1,0 +1,89 @@
+import { ReactNode } from 'react';
+import classNames from 'classnames';
+import CloseIcon from '~assets/icons/close.svg?react';
+
+const textSizeMap = {
+  caption: 'font-caption-regular',
+  label: 'font-label-regular',
+} as const;
+
+type InfoBoxVariant = 'warning' | 'error';
+
+// Карта стилей для разных вариантов
+const variantStyles: Record<InfoBoxVariant, {
+  bg: string;
+  defaultFont: string;
+  iconColor: string;
+}> = {
+  warning: {
+    bg: 'bg-light-bg-warning-secondary-hover',
+    defaultFont: 'text-light-text-warning-default',
+    iconColor: 'text-light-text-warning-default',
+  },
+  error: {
+    bg: 'bg-light-red-secondary', 
+    defaultFont: 'text-light-error-red-secondary',
+    iconColor: 'text-light-error-red-secondary',
+  },
+};
+
+interface InfoBoxProps {
+  title?: string;
+  children: ReactNode;
+  className?: string;
+  variant?: InfoBoxVariant;
+  // Оставляем возможность переопределить цвет текста вручную
+  fontColour?: 'text-light-text-warning-default' | 'text-light-gray-black' | 'text-light-error-red';
+  textSize?: keyof typeof textSizeMap;
+  onClose?: () => void;
+  closeLabel?: string;
+}
+
+export const InfoBox = ({
+  title,
+  children,
+  className,
+  variant = 'warning', // По умолчанию всё остается как было (желтым)
+  fontColour,
+  textSize = 'caption',
+  onClose,
+  closeLabel = 'Закрыть',
+}: InfoBoxProps) => {
+  const styles = variantStyles[variant];
+  
+  // Если fontColour передан вручную — используем его, иначе берем дефолтный для варианта
+  const finalTextColor = fontColour || styles.defaultFont;
+
+  return (
+    <div
+      className={classNames(
+        styles.bg,
+        'rounded-xs py-3.75 px-3',
+        finalTextColor,
+        onClose && 'relative pr-10',
+        className,
+      )}
+    >
+      {onClose && (
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label={closeLabel}
+          className={classNames(
+            "absolute top-2.5 right-2 inline-flex items-center justify-center w-6 h-6 rounded-full hover:opacity-70 transition-opacity",
+            styles.iconColor
+          )}
+        >
+          <CloseIcon className="w-3 h-3" />
+        </button>
+      )}
+      {title && <h2 className="font-headline-h2 pr-6">{title}</h2>}
+      <div className={classNames(finalTextColor, textSizeMap[textSize])}>
+        {children}
+      </div>
+    </div>
+  );
+};
+
+// Экспортируем под старым именем для обратной совместимости, если нужно
+export const YellowInfoBox = InfoBox;

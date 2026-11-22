@@ -6,6 +6,8 @@ export const PATHS = {
 
   // Регистрация
   REGISTRATION: "/registration",
+  LOGIN: "/login",
+  REINSTATE_PASSWORD: "/reinstate-password",
 
   // Куратор
   CURATOR: {

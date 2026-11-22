@@ -23,7 +23,9 @@
   --color-light-gray-black: #111111;
   --color-light-brand-green: #1f7b4e;
   --color-light-error-red: #eb5757;
+  --color-light-error-red-secondary: #900B09;
   --color-light-red-primary: #cc3d3d;
+  --color-light-red-secondary: #FDD3D0;
   --color-light-orange-primary: #e9a033;
   --color-light-blue-primary: #3677B2;
   --color-light-bg-warning-secondary: #fff1c2;
@@ -94,10 +96,6 @@
   }
 }
 
-/* ============================================================
-   Пользовательские утилиты из старого plugins (addUtilities)
-   Каждый класс один-в-один как был.
-   ============================================================ */
 @utility font-headline-h1 {
   font-family: "TikTokSans";
   font-size: 28px;

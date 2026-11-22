@@ -1,21 +1,21 @@
-import { ButtonHTMLAttributes, ReactNode } from 'react';
-import classNames from 'classnames';
+import { ButtonHTMLAttributes, ReactNode } from "react";
+import classNames from "classnames";
 
-export type ButtonVariant = 
-  | 'btn-B-GreenDefault'
-  | 'btn-B-GreenDefault-lg'
-  | 'btn-B-WhiteDefault-lg'
-  | 'btn-B-GreenInactive'
-  | 'btn-B-WhiteDefault'
-  | 'btn-B-GrayDefault'
-  | 'btn-M-GreenDefault'
-  | 'btn-M-WhiteDefault-w'
-  | 'btn-M-GreenClicked'
-  | 'btn-M-WhiteDefault'
-  | 'btn-M-WhiteClicked'
-  | 'btn-S-GreenDefault'
-  | 'btn-S-GreenRevert'
-  | 'btn-S-GreenInactive';
+export type ButtonVariant =
+  | "btn-B-GreenDefault"
+  | "btn-B-GreenDefault-lg"
+  | "btn-B-WhiteDefault-lg"
+  | "btn-B-GreenInactive"
+  | "btn-B-WhiteDefault"
+  | "btn-B-GrayDefault"
+  | "btn-M-GreenDefault"
+  | "btn-M-WhiteDefault-w"
+  | "btn-M-GreenClicked"
+  | "btn-M-WhiteDefault"
+  | "btn-M-WhiteClicked"
+  | "btn-S-GreenDefault"
+  | "btn-S-GreenRevert"
+  | "btn-S-GreenInactive";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Вариант стилизации из вашего index.css */
@@ -27,7 +27,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 export const Button = ({
-  variant = 'btn-B-GreenDefault', // По умолчанию большая зеленая
+  variant = "btn-B-GreenDefault", // По умолчанию большая зеленая
   className,
   children,
   ...props
@@ -35,11 +35,9 @@ export const Button = ({
   return (
     <button
       className={classNames(
-        // Применяем класс-утилиту, переданный в variant
         variant,
-        // Добавляем базовые стили для центрирования контента и плавности
-        'flex items-center justify-center transition-opacity hover:opacity-90 active:scale-[0.98] self-center',
-        className
+        "flex items-center justify-center transition-opacity hover:opacity-90 active:scale-[0.98] self-center",
+        className,
       )}
       {...props}
     >

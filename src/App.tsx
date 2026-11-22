@@ -15,15 +15,19 @@ const App = () => {
     if (isLoading) return;
 
     // Если пользователь не авторизован и он не на странице регистрации — на регистрацию
-    if (!currentUser && location.pathname !== '/registration') {
-      navigate(PATHS.REGISTRATION, { replace: true });
+    // if (!currentUser && location.pathname !== '/registration') {
+    //   navigate(PATHS.REGISTRATION, { replace: true });
+    //   return;
+    // }
+      if (currentUser && location.pathname == '/') {
+      navigate(PATHS.CURATOR.MAIN, { replace: true });
       return;
     }
 
     // Если пользователь авторизован, но находится на странице регистрации — на главную
-    if (currentUser && location.pathname === '/registration') {
-      navigate(PATHS.CURATOR.MAIN  , { replace: true });
-    }
+    // if (currentUser && location.pathname === '/registration') {
+    //   navigate(PATHS.CURATOR.MAIN  , { replace: true });
+    // }
   }, [currentUser, isLoading, location.pathname, navigate]);
 
   if (isLoading) {

@@ -1,4 +1,4 @@
-import { YellowInfoBox } from "@/shared/ui/YellowInfoBox";
+import { YellowInfoBox } from "@/shared/ui/InfoBox";
 import { SmallQr } from "./SmallQr";
 
 interface QrCardData {

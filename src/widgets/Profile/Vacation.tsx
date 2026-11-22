@@ -2,7 +2,7 @@ import { BaseModal } from "@/shared/ui/BaseModal";
 import { Button } from "@/shared/ui/Button";
 import { Card } from "@/shared/ui/Card";
 import { DateRangeValue, FormDateRange } from "@/shared/ui/Form/FormDateRange";
-import { YellowInfoBox } from "@/shared/ui/YellowInfoBox";
+import { YellowInfoBox } from "@/shared/ui/InfoBox";
 import { useState } from "react";
 
 export const Vacation = () => {

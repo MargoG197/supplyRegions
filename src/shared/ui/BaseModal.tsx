@@ -4,11 +4,12 @@ import { Modal } from './Modal/Modal';
 import classNames from 'classnames';
 
 interface BaseModalProps {
-  title: string;
+  title: ReactNode;
   children: ReactNode;
   open: boolean;
   onOpenChange: React.Dispatch<React.SetStateAction<boolean>>;
   marginAfterHeader?: boolean;
+  showOnBack?: boolean;
 }
 
 export const BaseModal = ({
@@ -17,6 +18,7 @@ export const BaseModal = ({
   open,
   onOpenChange,
   marginAfterHeader = true,
+  showOnBack,
 }: BaseModalProps) => {
   return (
     <Modal isOpen={open} onOpenChange={onOpenChange}>
@@ -25,6 +27,7 @@ export const BaseModal = ({
           <SubHeader 
             title={title} 
             onClose={() => onOpenChange?.(false)} 
+            showOnBack={showOnBack}
           />
         </div>
         

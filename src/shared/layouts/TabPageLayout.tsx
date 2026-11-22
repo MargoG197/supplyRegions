@@ -33,9 +33,10 @@ interface TabPageLayoutProps {
   title: string;
   onBack?: () => void;
   children: React.ReactNode;
+  showOnBack?: boolean
 }
 
-export const TabPageLayout = ({ title, onBack, children }: TabPageLayoutProps) => {
+export const TabPageLayout = ({ title, onBack, children, showOnBack = true }: TabPageLayoutProps) => {
   const navigate = useNavigate();
 
   const goBack = () => {
@@ -48,7 +49,7 @@ export const TabPageLayout = ({ title, onBack, children }: TabPageLayoutProps) =
   return (
     <div className="w-full max-w-125 bg-light-gray-1 mx-auto dark:bg-light-gray-7-logo flex flex-col h-dvh">
       <div className="shrink-0 w-full">
-        <SubHeader title={title} onClose={handleBack} />
+        <SubHeader title={title} onClose={handleBack} showOnBack={showOnBack} />
       </div>
       <div className="mt-1 flex flex-col overflow-y-auto flex-1 min-h-0 h-full">
         {children}

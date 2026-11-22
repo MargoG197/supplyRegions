@@ -15,22 +15,30 @@ import { Profile } from "./pages/Profile/Profile";
 import { Distribution } from "./pages/Reports/Distribution";
 import { DistributionReport } from "./pages/Reports/DistributionReport";
 import { InfoLetterReport } from "./pages/Reports/InfoLetterReport";
+import { LoginPage } from "./pages/Login/LoginPage";
+import { ReinstatePasswordPage } from "./pages/ReinstatePassword/ReinstatePassword";
 
 export const router = createBrowserRouter([
   {
     path: PATHS.ROOT,
     element: <App />,
     children: [
-      {
-        index: true,
-        element: <Navigate to={PATHS.CURATOR.MAIN} replace />,
-      },
-      
+      // {
+      //   index: true,
+      //   element: <Navigate to={PATHS.CURATOR.MAIN} replace />,
+      // },
       {
         path: PATHS.REGISTRATION, 
         element: <RegistrationPage />,
       },
-      
+      {
+        path: PATHS.LOGIN, 
+        element: <LoginPage/>,
+      },
+      {
+        path: PATHS.REINSTATE_PASSWORD, 
+        element: <ReinstatePasswordPage />,
+      },
       {
         path: PATHS.CURATOR.ROOT, 
         element: <CuratorPage />,

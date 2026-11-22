@@ -1,4 +1,4 @@
-import { InputHTMLAttributes, forwardRef, useState, useEffect } from "react";
+import { InputHTMLAttributes, forwardRef, useState, useEffect, ReactNode } from "react";
 import classNames from "classnames";
 import {
   formatDateInput,
@@ -7,35 +7,32 @@ import {
   isValidWeightString,
 } from "~/shared/lib/validateDate";
 
-type InputMode = "text" | "date" | "weight" | "integer";
+type InputMode = "text" | "date" | "weight" | "integer" | "email" | "password";
 
-interface FormInputProps extends Omit<
-  InputHTMLAttributes<HTMLInputElement>,
-  "type"
-> {
+interface FormInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
   label: string;
   hint?: string;
   mode?: InputMode;
+  rightElement?: ReactNode;
+  externalError?: string | null
 }
 
 export const FormInput = forwardRef<HTMLInputElement, FormInputProps>(
   (
-    { label, hint, className, mode = "text", onChange, value, ...props },
+    { label, hint, className, mode = "text", rightElement, onChange, externalError, value, ...props },
     ref,
   ) => {
     const [error, setError] = useState<string | null>(null);
-
-    // Валидация при изменении значения
+    
+    const displayError = externalError || error;
+    const displayHint =  displayError === "empty" ? '' : displayError || hint;
+    
     useEffect(() => {
       if (typeof value !== "string") return;
 
       if (mode === "date") {
         if (value.length === 10) {
-          setError(
-            isValidDateString(value)
-              ? null
-              : "Проверьте формат и значение даты",
-          );
+          setError(isValidDateString(value) ? null : "Проверьте формат и значение даты");
         } else {
           setError(null);
         }
@@ -45,19 +42,21 @@ export const FormInput = forwardRef<HTMLInputElement, FormInputProps>(
         } else {
           setError(null);
         }
+      } else if (mode === "email") {
+        if (value.length > 0 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+          setError("Введите корректный email");
+        } else {
+          setError(null);
+        }
       }
     }, [value, mode]);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       let formatted = e.target.value;
 
-      if (mode === "date") {
-        formatted = formatDateInput(formatted);
-      } else if (mode === "weight") {
-        formatted = formatWeightInput(formatted);
-      } else if (mode === "integer") {
-        formatted = e.target.value.replace(/\D/g, "");
-      }
+      if (mode === "date") formatted = formatDateInput(formatted);
+      else if (mode === "weight") formatted = formatWeightInput(formatted);
+      else if (mode === "integer") formatted = e.target.value.replace(/\D/g, "");
 
       const syntheticEvent = {
         ...e,
@@ -67,7 +66,16 @@ export const FormInput = forwardRef<HTMLInputElement, FormInputProps>(
       onChange?.(syntheticEvent);
     };
 
-    const displayHint = error || hint;
+    const computedType = 
+      mode === "password" ? "password" : 
+      mode === "email" ? "email" : 
+      "text";
+
+    const computedInputMode = 
+      mode === "date" || mode === "integer" ? "numeric" : 
+      mode === "weight" ? "decimal" : 
+      mode === "email" ? "email" : 
+      "text";
 
     return (
       <div className="flex flex-col gap-1.5 w-full items-start">
@@ -75,37 +83,36 @@ export const FormInput = forwardRef<HTMLInputElement, FormInputProps>(
           {label}
         </label>
 
-        <input
-          ref={ref}
-          value={value}
-          onChange={handleChange}
-          type="text"
-          inputMode={
-            mode === "date"
-              ? "numeric"
-              : mode === "weight"
-                ? "decimal"
-                : mode === "integer"
-                  ? "numeric"
-                  : "text"
-          }
-          className={classNames(
-            "w-full min-h-12 px-3 py-3.75 bg-light-gray-1 dark:bg-light-gray-6 rounded-xs outline-none",
-            "font-bodytext-regular text-light-gray-black dark:text-light-gray-white",
-            "placeholder:text-light-gray-4 dark:placeholder:text-light-gray-5",
-            error && "ring-1 ring-light-error-red ",
-            className,
+        <div className="relative w-full">
+          <input
+            ref={ref}
+            value={value}
+            onChange={handleChange}
+            type={computedType}
+            inputMode={computedInputMode}
+            className={classNames(
+              "w-full min-h-12 px-3 py-3.75 bg-light-gray-1 dark:bg-light-gray-6 rounded-xs outline-none",
+              "font-bodytext-regular text-light-gray-black dark:text-light-gray-white",
+              "placeholder:text-light-gray-4 dark:placeholder:text-light-gray-5",
+              displayError && "ring-1 ring-light-error-red",
+              // rightElement && "pr-10",
+              className,
+            )}
+            {...props}
+          />
+          
+          {rightElement && (
+            <div className="absolute right-0.5 top-1/2 -translate-y-1/2 flex items-center justify-center">
+              {rightElement}
+            </div>
           )}
-          {...props}
-        />
+        </div>
 
         {displayHint && (
           <span
             className={classNames(
               "font-caption-regular",
-              error
-                ? "text-light-error-red"
-                : "text-light-gray-5 dark:text-light-gray-4",
+              displayError ? "text-light-error-red" : "text-light-gray-5 dark:text-light-gray-4",
             )}
           >
             {displayHint}
