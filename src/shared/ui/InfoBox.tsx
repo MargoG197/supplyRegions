@@ -74,7 +74,7 @@ export const InfoBox = ({
             styles.iconColor
           )}
         >
-          <CloseIcon className="w-3 h-3" />
+          <CloseIcon className="w-3 h-3 cursor-pointer" />
         </button>
       )}
       {title && <h2 className="font-headline-h2 pr-6">{title}</h2>}

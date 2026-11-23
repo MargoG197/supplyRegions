@@ -107,6 +107,7 @@ export const RegistrationPage = () => {
                 {showPassword ? (
                   <EyeIcon
                     className={classNames(
+                      "cursor-pointer",
                       !isPasswordValid && password.length
                         ? "text-light-error-red"
                         : "text-light-gray-5",
@@ -114,7 +115,8 @@ export const RegistrationPage = () => {
                   />
                 ) : (
                   <EyeOff
-                    className={classNames(
+                      className={classNames(
+                      "cursor-pointer",
                       !isPasswordValid && password.length
                         ? "text-light-error-red"
                         : "text-light-gray-5",
@@ -171,6 +173,7 @@ export const RegistrationPage = () => {
                 {showPassword2 ? (
                   <EyeIcon
                     className={classNames(
+                      "cursor-pointer",
                       isPasswordMismatch
                         ? "text-light-error-red"
                         : "text-light-gray-5",
@@ -178,7 +181,8 @@ export const RegistrationPage = () => {
                   />
                 ) : (
                   <EyeOff
-                    className={classNames(
+                      className={classNames(
+                      "cursor-pointer",
                       isPasswordMismatch
                         ? "text-light-error-red"
                         : "text-light-gray-5",
@@ -199,7 +203,7 @@ export const RegistrationPage = () => {
           borderTop={true}
           paddingTop="s"
           className="h-fit absolute bottom-0"
-          paddingBottom="none"
+          paddingBottom="l"
         >
           <div className="w-full flex flex-col justify-center">
             <Button

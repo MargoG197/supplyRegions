@@ -109,6 +109,7 @@ export const LoginPage = () => {
                 {showPassword ? (
                   <EyeIcon
                     className={classNames(
+                      "cursor-pointer",
                       !isPasswordValid && password.length
                         ? "text-light-error-red"
                         : "text-light-gray-5",
@@ -116,7 +117,8 @@ export const LoginPage = () => {
                   />
                 ) : (
                   <EyeOff
-                    className={classNames(
+                      className={classNames(
+                      "cursor-pointer",
                       !isPasswordValid && password.length
                         ? "text-light-error-red"
                         : "text-light-gray-5",
@@ -127,7 +129,7 @@ export const LoginPage = () => {
             }
           /></div>
           
-           <p role="button" onClick={handleGoTo} className="text-light-brand-green font-caption-regular mt-5.5 w-fill text-center">
+           <p role="button"  onClick={handleGoTo} className="text-light-brand-green cursor-pointer font-caption-regular mt-5.5 w-fill text-center">
               Забыли пароль?
             </p>
         </Card>
@@ -136,7 +138,7 @@ export const LoginPage = () => {
           borderTop={true}
           paddingTop="s"
           className="h-fit absolute bottom-0"
-          paddingBottom="none"
+          paddingBottom="l"
         >
           <div className="w-full flex flex-col justify-center">
             <Button
