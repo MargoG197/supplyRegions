@@ -26,7 +26,8 @@ export const PATHS = {
   },
 
   // Заявки
-  REQUESTS: "/request",
+  REQUESTS: "/requests",
+  REQUEST_DETAIL: (id: string) => `/requests/${id}`,
 
   // QR
   QR: "/qr",

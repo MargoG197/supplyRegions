@@ -17,6 +17,7 @@ import { DistributionReport } from "./pages/Reports/DistributionReport";
 import { InfoLetterReport } from "./pages/Reports/InfoLetterReport";
 import { LoginPage } from "./pages/Login/LoginPage";
 import { ReinstatePasswordPage } from "./pages/ReinstatePassword/ReinstatePassword";
+import { RequestDetailPage } from "./pages/Requests/RequestDetailPage";
 
 export const router = createBrowserRouter([
   {
@@ -83,7 +84,10 @@ export const router = createBrowserRouter([
       
       { 
         path: PATHS.REQUESTS, 
-        element: <RequestTab /> 
+        children: [
+       { index: true, element: <RequestTab /> },
+       { path: ':id', element: <RequestDetailPage /> },
+  ], 
       },
       
       { 

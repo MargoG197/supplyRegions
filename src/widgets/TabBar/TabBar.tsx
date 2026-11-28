@@ -48,7 +48,7 @@ export const TabBar = (
         </NavLink>
 
         <NavLink
-          to="/request"
+          to="/requests"
           className={() => classNames(baseBtnClass)}
         >
           {({ isActive }) => renderTabContent(RequestIcon, 'Заявки', isActive)}

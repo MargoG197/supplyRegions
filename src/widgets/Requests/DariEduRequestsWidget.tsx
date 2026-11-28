@@ -1,73 +1,95 @@
-import { useCallback, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Arrow_left from "~assets/icons/chevron.left.svg?react";
 import { StatusIcon } from "@/shared/ui/Form/StatusIcon";
 import { BaseModal } from "@/shared/ui/BaseModal";
-import { Badge } from "@/shared/ui/Badge";
-
 import { RequestStatusBaseCard } from "@/shared/ui/Form/RequestStatusBaseCard";
 import {
-  FILTER_STATUSES,
-  REQUEST_STATUS_MAP,
   RequestItem,
 } from "@/shared/types/constants";
 import { Card } from "@/shared/ui/Card";
 import { Button } from "@/shared/ui/Button";
 import classNames from "classnames";
 import { EmptyStateModal } from "@/shared/ui/EmptyStateModal";
+import { Requests } from "./Requests";
 
-export type RequestStatus = "critical" | "pending" | "new" | "completed";
-const ALL_STATUSES = Object.keys(REQUEST_STATUS_MAP) as RequestStatus[];
+export type RequestStatusForFilterBadges =
+  | "critical"
+  | "unprocessed"
+  | "new"
+  | "resolved"
+  | "in_work"
+  | "all"
+
+// const ALL_STATUSES = Object.keys(REQUEST_STATUS_MAP) as RequestStatus[];
+
 const mockRequests: RequestItem[] = [
   {
     id: "1",
-    name: "Ирина Соколова",
-    category: "Многодетная семья",
-    status: "critical",
-    date: "с 11.10.2026",
+    num: 'APP-26-0004',
+    name: "Павел Гринёв",
+    category: "Пострадавший в режиме ЧС",
+    status: "resolved",
+    date: "с 05.10.2026",
     isChecked: false,
   },
-  {
+   {
     id: "2",
-    name: "Ольга Мельник",
+    num: 'APP-26-0002',
+    name: "Виктор Сазонов",
     category: "Пенсионер",
-    status: "critical",
-    date: "с 11.10.2026",
+    status: "resolved",
+    date: "с 05.10.2026",
     isChecked: false,
   },
   {
     id: "3",
-    name: "Павел Гринёв",
-    category: "Пострадавший в режиме ЧС",
-    status: "pending",
-    date: "с 11.10.2026",
+    num: 'APP-26-0003',
+    name: "Ирина Соколова",
+    category: "Многодетная семья",
+    status: "critical",
+    date: "с 05.08.2026",
     isChecked: false,
   },
   {
     id: "4",
-    name: "Виктор Сазонов",
-    category: "Пенсионер",
-    status: "new",
-    date: "с 11.10.2026",
+    num: 'APP-26-0001',
+    name: "Людмила Соколова",
+    category: "Вынужденный переселенец",
+    status: "critical",
+    date: "с 05.08.2026",
     isChecked: false,
   },
   {
     id: "5",
+    num: 'APP-26-0002',
     name: "Ольга Мельник",
-    category: "Малоимущая семья",
-    status: "completed",
-    date: "01.10.2026",
+    category: "Пенсионер",
+    status: "critical",
+    date: "с 11.10.2026",
     isChecked: false,
   },
   {
     id: "6",
+    num: 'APP-26-0003',
     name: "Павел Гринёв",
     category: "Пострадавший в режиме ЧС",
-    status: "pending",
+    status: "in_work",
     date: "с 11.10.2026",
     isChecked: false,
   },
   {
     id: "7",
+    num: 'APP-26-0005',
+    name: "Ольга Мельник",
+    category: "Малоимущая семья",
+    status: "resolved",
+    date: "01.10.2026",
+    isChecked: false,
+  },
+  
+  {
+    id: "9",
+    num: 'APP-26-0007',
     name: "Виктор Сазонов",
     category: "Пенсионер",
     status: "new",
@@ -76,44 +98,13 @@ const mockRequests: RequestItem[] = [
   },
   {
     id: "8",
+    num: 'APP-26-0008',
     name: "Ольга Мельник",
     category: "Малоимущая семья",
-    status: "completed",
+    status: "resolved",
     date: "01.10.2026",
     isChecked: false,
   },
-  // {
-  //   id: "9",
-  //   name: "Виктор Сазонов",
-  //   category: "Пенсионер",
-  //   status: "new",
-  //   date: "с 11.10.2026",
-  //   isChecked: false,
-  // },
-  // {
-  //   id: "10",
-  //   name: "Ольга Мельник",
-  //   category: "Малоимущая семья",
-  //   status: "completed",
-  //   date: "01.10.2026",
-  //   isChecked: false,
-  // },
-  // {
-  //   id: "11",
-  //   name: "Виктор Сазонов",
-  //   category: "Пенсионер",
-  //   status: "new",
-  //   date: "с 11.10.2026",
-  //   isChecked: false,
-  // },
-  // {
-  //   id: "12",
-  //   name: "Ольга Мельник",
-  //   category: "Малоимущая семья",
-  //   status: "completed",
-  //   date: "01.10.2026",
-  //   isChecked: false,
-  // },
 ];
 
 export const DariEduRequestsWidget = ({
@@ -125,27 +116,8 @@ export const DariEduRequestsWidget = ({
   const [requests, setRequests] = useState<RequestItem[]>(mockRequests);
   const [isOpen, setIsOpen] = useState(false);
   const [isChecked, setIsChecked] = useState(false);
-  const [selectedStatuses, setSelectedStatuses] =
-    useState<RequestStatus[]>(ALL_STATUSES);
-  const loading = false
 
-  const toggleStatus = (id: RequestStatus) => {
-    setSelectedStatuses((prev) => {
-      if (prev.length === ALL_STATUSES.length) {
-        return [id];
-      }
-
-      const next = prev.includes(id)
-        ? prev.filter((s) => s !== id)
-        : [...prev, id];
-
-      if (next.length === 0) {
-        return ALL_STATUSES;
-      }
-
-      return next;
-    });
-  };
+  const loading = false;
 
   const checkedRequests = useMemo(
     () => requests.filter((r) => r.isChecked),
@@ -172,22 +144,13 @@ export const DariEduRequestsWidget = ({
     if (isChecked) setIsChecked(false);
   };
 
-  const visibleRequests = useMemo(() => {
-    if (selectedStatuses.length === 0) return requests;
-    return requests.filter((r) => selectedStatuses.includes(r.status));
-  }, [requests, selectedStatuses]);
-
-  const onRequestCardClick = useCallback((id: string, checked: boolean) => {
-    setRequests((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, isChecked: checked } : item,
-      ),
-    );
-  }, []);
+ 
 
   const handleGoToRequests = () => {
     setIsOpen(true);
   };
+
+
 
   return (
     <>
@@ -207,7 +170,7 @@ export const DariEduRequestsWidget = ({
             className="dark:fill-light-gray-2 fill-light-gray-black cursor-pointer rotate-180"
           />
         </button>
-        <div className="flex items-center gap-1.75 ml-1 h-8">
+        <div className="flex items-center gap-2">
           <StatusIcon
             disabled={hasChecked}
             checked={isChecked}
@@ -228,40 +191,14 @@ export const DariEduRequestsWidget = ({
           emptyTitle="Здесь будут заявки"
           onBack={() => setIsOpen(false)}
         />
-      ): (<BaseModal
+      ) : (
+        <BaseModal
           marginAfterHeader={false}
           title="Заявки"
           open={isOpen}
           onOpenChange={setIsOpen}
         >
-          <div className="w-full h-full mx-auto flex flex-col justify-start bg-light-gray-1">
-            <div className="flex flex-col gap-2 justify-start items-start overflow-hidden pt-2 pl-4 mb-1 pb-2 bg-light-gray-white">
-              <div className="flex gap-x-2 justify-center items-center overflow-y-scroll">
-                {FILTER_STATUSES.map((status) => {
-                  return (
-                    <Badge
-                      key={status.id}
-                      label={status.label}
-                      variant={status.variant}
-                      active={selectedStatuses.includes(status.id)}
-                      onClick={() => toggleStatus(status.id)}
-                    />
-                  );
-                })}
-              </div>
-              <p className="font-caption-regular">
-                Найдено {requests.length} заявок
-              </p>
-            </div>
-            <div className="flex rounded-xs flex-col justify-start items-start max-h-[79%] overflow-y-auto gap-3 p-4 mb-1 bg-light-gray-white">
-              {visibleRequests.map((r) => (
-                <RequestStatusBaseCard
-                  card={r}
-                  onCheckChange={onRequestCardClick}
-                />
-              ))}
-            </div>
-          </div>
+            <Requests requests={requests} setRequests={setRequests} />
           <Card
             rounded="none"
             paddingTop="s"
@@ -279,8 +216,8 @@ export const DariEduRequestsWidget = ({
               </Button>
             </div>
           </Card>
-        </BaseModal>)}
-
+        </BaseModal>
+      )}
     </>
   );
 };

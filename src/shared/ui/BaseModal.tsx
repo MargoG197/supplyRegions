@@ -1,7 +1,6 @@
 import { ReactNode } from 'react';
-import { SubHeader } from './SubHeader'; 
 import { Modal } from './Modal/Modal';
-import classNames from 'classnames';
+import { BaseView } from './BaseView';
 
 interface BaseModalProps {
   title: ReactNode;
@@ -21,8 +20,13 @@ export const BaseModal = ({
   showOnBack,
 }: BaseModalProps) => {
   return (
-    <Modal isOpen={open} onOpenChange={onOpenChange}>
-      <div className="w-full max-w-125 bg-light-gray-1 mx-auto dark:bg-light-gray-7-logo flex flex-col h-dvh max-h-dvh">
+    <Modal isOpen={open} onOpenChange={onOpenChange}>\
+      <BaseView title={title}
+        children={children}
+        onOpenChange={onOpenChange}
+        marginAfterHeader={marginAfterHeader}
+        showOnBack={showOnBack} />
+      {/* <div className="w-full max-w-125 bg-light-gray-1 mx-auto dark:bg-light-gray-7-logo flex flex-col h-dvh max-h-dvh">
         <div className="shrink-0 w-full">
           <SubHeader 
             title={title} 
@@ -34,7 +38,7 @@ export const BaseModal = ({
         <div  className={classNames("flex flex-col overflow-y-auto flex-1 min-h-0", marginAfterHeader && 'mt-1')} >
           {children}
         </div>
-        </div>
+        </div> */}
     </Modal>
   );
 };

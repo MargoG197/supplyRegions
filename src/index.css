@@ -22,12 +22,18 @@
   --color-light-gray-7-logo: #1f1f1f;
   --color-light-gray-black: #111111;
   --color-light-brand-green: #1f7b4e;
+  --color-light-green-secondary: #B4F6D9;
+  --color-light-green-secondary-text: #005C2F;
   --color-light-error-red: #eb5757;
   --color-light-error-red-secondary: #900B09;
   --color-light-red-primary: #cc3d3d;
   --color-light-red-secondary: #FDD3D0;
-  --color-light-orange-primary: #e9a033;
-  --color-light-blue-primary: #3677B2;
+  --color-light-yellow-primary: #FFE187;
+  --color-light-violet-primary: #E5D4FF;
+  --color-light-violet-secondary: #260061;
+  --color-light-blue-primary: #BCDFFE;
+  --color-light-blue-secondary: #AACBEA;
+  --color-light-blue-secondary-text: #00407B;
   --color-light-bg-warning-secondary: #fff1c2;
   --color-light-bg-warning-secondary-hover: #ffe8a3;
   --color-light-text-warning-default: #522504;
@@ -336,7 +342,7 @@
 
 /* ---------- XS (extra small) ---------- */
 @utility btn-XS-WhiteDefault {
-  @apply min-w-29.5 w-full h-8.5 min-h-8.5 rounded-xs border border-light-brand-green
+  @apply min-w-29.5 w-full h-9 min-h-9 rounded-xs border border-light-brand-green
     font-caption-regular bg-light-gray-white text-light-gray-black
     dark:bg-light-gray-6 dark:text-light-gray-white
     cursor-pointer transition-[transform,filter,background-color,border-color] duration-150 ease-out
@@ -346,7 +352,7 @@
     disabled:cursor-not-allowed disabled:active:scale-100 disabled:active:brightness-100;
 }
 @utility btn-XS-NoBorderDefault {
-  @apply min-w-29.5 w-full h-8.5 min-h-8.5 rounded-xs font-caption-regular
+  @apply min-w-29.5 w-full h-9 min-h-9 rounded-xs font-caption-regular
     bg-light-gray-white dark:bg-light-gray-6 dark:text-light-gray-white text-light-gray-5
     cursor-pointer transition-[transform,filter,background-color,border-color] duration-150 ease-out
     active:scale-[0.98] active:brightness-95

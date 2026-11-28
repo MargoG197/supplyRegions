@@ -3,10 +3,10 @@ import type { ReactNode } from 'react';
 
 export type BadgeVariant = 
   | 'critical'  // Красный
-  | 'pending'   // Желтый / Оранжевый
+  | 'unprocessed'   // Желтый 
+  | 'in_work' //сиреневая
   | 'new'      // Синий
-  | 'completed'   // Зеленый
-  // | 'neutral';  // Серый (по умолчанию)
+  | 'resolved'   // Зеленый
 
 export interface BadgeProps {
   /** Текст бейджа */
@@ -22,11 +22,12 @@ export interface BadgeProps {
 
 const variantClasses: Record<BadgeVariant, string> = {
   critical: 'bg-light-red-primary text-light-gray-white',
-  pending: 'bg-light-orange-primary text-light-gray-white', 
-  new: 'bg-light-blue-primary text-light-gray-white',
-  completed: 'bg-light-brand-green text-light-gray-white',
-  // neutral: 'bg-light-gray-1 text-light-gray-black dark:bg-light-gray-6 dark:text-light-gray-white',
+  unprocessed: 'bg-light-yellow-primary text-light-text-warning-default',
+  in_work: 'bg-light-violet-primary text-light-violet-secondary',
+  new: 'bg-light-blue-primary border-light-blue-secondary text-light-blue-secondary-text', 
+  resolved: 'bg-light-green-secondary text-light-green-secondary-text',
 };
+
 
 const sizeClasses = {
   s: ' px-3 py-1 font-label-regular',

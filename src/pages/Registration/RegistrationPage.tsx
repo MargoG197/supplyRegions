@@ -1,5 +1,4 @@
 // src/pages/campaigns/RegistrationPage.tsx
-
 import { TabPageLayout } from "@/shared/layouts/TabPageLayout";
 import { Card } from "@/shared/ui/Card";
 import { FormInput } from "@/shared/ui/Form/FormInput";
@@ -12,11 +11,8 @@ import CrossIcon from "@/assets/icons/cross.svg?react";
 import { InfoBox } from "@/shared/ui/InfoBox";
 import classNames from "classnames";
 import { EmptyStateModal } from "@/shared/ui/EmptyStateModal";
-// import { useNavigate } from "react-router-dom";
-// import { PATHS } from "@/paths";
 
 export const RegistrationPage = () => {
-  // const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [password2, setPassword2] = useState("");
@@ -24,13 +20,7 @@ export const RegistrationPage = () => {
   const [showInfo, setShowInfo] = useState(true);
   const [success, setSuccess] = useState(false);
   const [expiredLink, setExpiredLink] = useState(false);
-  // const navigate = useNavigate();
 
-  // const handleGoToMain = () => {
-  //   navigate(PATHS.CURATOR.MAIN);
-  // };
-
-    // setTimeout( handleGoToMain, 5000)
   const handleSubmit = () => { };
 
   const checks = useMemo(
@@ -76,8 +66,8 @@ export const RegistrationPage = () => {
   const isPasswordMismatch = password2.length > 0 && !isPasswordMatch;
 
 
-  if (success) return (<EmptyStateModal showButton={false} bgColor="bg-light-gray-1" showOnBack={false} title="Регистрация" open={success} onOpenChange={setSuccess} emptyTitle="Пароль успешно задан!" subtitle={<p>Сейчас вы будете перенаправлены на вход в<br/> приложение</p>} />);
-  if (expiredLink) return (<EmptyStateModal showButton={false} bgColor="bg-light-gray-1" showOnBack={false} title="Регистрация" open={expiredLink} onOpenChange={setExpiredLink} emptyTitle="Ссылка недействительна" subtitle={<p> Срок действия ссылки истёк. Обратитесь к <br/> сотруднику Фонда - он отправит новое<br/>приглашение.</p>} />);
+  if (success) return (<EmptyStateModal showMainButton={false} bgColor="bg-light-gray-1" showOnBack={false} title="Регистрация" open={success} onOpenChange={setSuccess} emptyTitle="Пароль успешно задан!" subtitle={<p>Сейчас вы будете перенаправлены на вход в<br/> приложение</p>} />);
+  if (expiredLink) return (<EmptyStateModal showMainButton={false} bgColor="bg-light-gray-1" showOnBack={false} title="Регистрация" open={expiredLink} onOpenChange={setExpiredLink} emptyTitle="Ссылка недействительна" subtitle={<p> Срок действия ссылки истёк. Обратитесь к <br/> сотруднику Фонда - он отправит новое<br/>приглашение.</p>} />);
   
  return (
     <TabPageLayout title="Регистрация" showOnBack={false}>

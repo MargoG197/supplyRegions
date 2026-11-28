@@ -31,7 +31,7 @@ export const Chip = ({
   const isInteractive = Boolean(onClick);
 
   const baseClasses = classNames(
-    'inline-flex w-fit items-center gap-1.25 px-3 h-6 rounded-full transition-colors font-label-regular',
+    'inline-flex items-center gap-1.25 px-3 h-6 rounded-full transition-colors font-label-regular ',
     selected
       ? ' text-light-gray-white ' + selectedBackground
       : ' dark:bg-light-gray-6 text-light-gray-black dark:text-light-gray-white ' + bgColor,
@@ -48,7 +48,7 @@ export const Chip = ({
 
   const content = (
     <>
-      {icon && <span className={classNames('shrink-0', iconColor)}>{icon}</span>}
+      {icon && <span className={classNames('shrink-0 mr-1', iconColor)}>{icon}</span>}
       <span>{label}</span>
       {actionIcon && (
         <span

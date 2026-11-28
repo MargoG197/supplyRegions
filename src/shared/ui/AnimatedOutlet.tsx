@@ -98,6 +98,7 @@
 
 
 // src/shared/ui/AnimatedOutlet.tsx
+import { PATHS } from '@/paths';
 import React, { useEffect, useReducer, useRef } from 'react';
 import { useLocation, useNavigationType, useOutlet } from 'react-router-dom';
 
@@ -135,6 +136,12 @@ function reducer(state: State, action: Action): State {
   }
 }
 
+/** «Плоская зона» — между этими путями анимации нет */
+const isPlainPath = (path: string) =>
+  path === PATHS.CURATOR.MAIN ||
+  path === PATHS.REQUESTS ||
+  path.startsWith(`${PATHS.REQUESTS}/`);
+
 export const AnimatedOutlet = () => {
   const location = useLocation();
   const outlet = useOutlet();
@@ -146,20 +153,31 @@ export const AnimatedOutlet = () => {
   const timer = useRef<number | null>(null);
   const topRef = useRef(state.top);
 
-  // обновляем topRef без setState — просто ref
-  useEffect(() => { topRef.current = state.top; }, [state.top]);
+  useEffect(() => {
+    topRef.current = state.top;
+  }, [state.top]);
 
   useEffect(() => {
-    if (prevPath.current === location.pathname) {
-      // тот же путь — просто обновляем контент (данные могли измениться)
+    const currentPath = location.pathname;
+
+    // тот же путь — просто обновляем контент
+    if (prevPath.current === currentPath) {
       dispatch({ type: 'reset', outlet });
       return;
     }
 
+    // Оба пути в «плоской зоне» — без анимации
+    const bothPlain = isPlainPath(prevPath.current) && isPlainPath(currentPath);
+
     const isBack = navType === 'POP';
-    prevPath.current = location.pathname;
+    prevPath.current = currentPath;
 
     if (timer.current) window.clearTimeout(timer.current);
+
+    if (bothPlain) {
+      dispatch({ type: 'reset', outlet });
+      return;
+    }
 
     if (isBack) {
       dispatch({ type: 'back', outlet });

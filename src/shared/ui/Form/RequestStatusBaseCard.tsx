@@ -6,47 +6,66 @@ import { memo } from 'react';
 
 interface RequestStatusBaseCardProps {
   card: RequestItem;
-  /** Колбэк при клике на чекбокс */
+  /** Колбэк при клике на чекбокс (режим выбора) */
   onCheckChange?: (id: string, checked: boolean) => void;
+  /** Колбэк при клике на карточку (режим просмотра) */
+  onClick?: (id: string) => void;
   className?: string;
 }
 
 export const RequestStatusBaseCard = memo(({
   card,
   onCheckChange,
+  onClick,
   className,
 }: RequestStatusBaseCardProps) => {
-  // Достаем данные для бейджа из нашего маппинга
   const badgeInfo = REQUEST_STATUS_MAP[card.status];
+
+  const handleCardClick = () => {
+    // Если есть колбэк для клика по карточке — вызываем его
+    if (onClick) {
+      onClick(card.id);
+    } 
+    // Иначе, если есть колбэк для чекбокса — переключаем его
+    else if (onCheckChange) {
+      onCheckChange(card.id, !card.isChecked);
+    }
+  };
 
   return (
     <div
-      onClick={onCheckChange && (() => onCheckChange(card.id, !card.isChecked))}
+      onClick={handleCardClick}
       className={classNames(
-        'w-full flex items-center px-3 py-3.75 rounded-xs bg-light-gray-1 dark:bg-light-gray-6 text-left transition-colors',
-        'hover:bg-light-gray-2 dark:hover:bg-light-gray-5 cursor-pointer',
+        'w-full flex items-start justify-between px-3 py-3.75 rounded-xs bg-light-gray-1 dark:bg-light-gray-6 text-left transition-colors',
+        (onClick || onCheckChange) && 'hover:bg-light-gray-2 dark:hover:bg-light-gray-5 cursor-pointer',
         className,
       )}
     >
-      {onCheckChange && <div className="shrink-0 ml-1 mr-2" onClick={(e) => e.stopPropagation()}>
-        <StatusIcon
-          checked={card.isChecked} 
-          onChange={(val) => onCheckChange?.(card.id, val)} 
-        />
-      </div>}
+      {/* Чекбокс отображается только если есть onCheckChange (режим выбора) */}
+      {onCheckChange && (
+        <div className="shrink-0 ml-1 mr-3 mt-1" onClick={(e) => e.stopPropagation()}>
+          <StatusIcon
+            checked={card.isChecked} 
+            onChange={(val) => onCheckChange(card.id, val)} 
+          />
+        </div>
+      )}
 
-      <div className="flex flex-col grow min-w-0">
+      <div className="flex flex-col grow min-w-0 max-w-[82%]">
         <span className="font-bodytext-m text-light-gray-black dark:text-light-gray-white">
           {card.name}
         </span>
         <span className="font-caption-regular text-light-gray-5 dark:text-light-gray-4">
           {card.category}
         </span>
+        <Badge className='mt-2'  label={badgeInfo.label} variant={badgeInfo.variant} />
       </div>
 
-      <div className="shrink-0 flex flex-col text-end justify-start items-end h-full gap-1.25">
-        <Badge label={badgeInfo.label} variant={badgeInfo.variant} />
-        <span className="font-label-regular pr-3 font-medium text-light-gray-5 dark:text-light-gray-4">
+      <div className="shrink-0 flex flex-col text-end justify-between items-end h-full gap-1.25">
+        <span className="font-bodytext-regular tracking-normal font-medium text-light-gray-5 dark:text-light-gray-4">
+          {card.num}
+        </span>
+        <span className="font-caption-regular font-medium text-light-gray-5 dark:text-light-gray-4">
           {card.date}
         </span>
       </div>

@@ -1,16 +1,15 @@
 import { useState } from "react";
 import { OrderDoc } from "@/widgets/KnowledgeBase/OrderDoc";
 import { CuratorDoc } from "@/widgets/KnowledgeBase/CuratorDoc";
-import { EventRules } from "@/widgets/KnowledgeBase/EventRules";
-import { PhotoReportNotice } from "@/widgets/KnowledgeBase/PhotoReportNotice";
 import { AttachedFile } from "@/shared/ui/Form/AttachedFile copy";
 import { TabPageLayoutNoGap } from "@/shared/layouts/TabPageLayoutNoGap";
 import { Card } from "@/shared/ui/Card";
+import { PhotoDoc } from "@/widgets/KnowledgeBase/PhotoDoc";
 
 const tabsData = [
-  { id: "documents", label: "Документы" },
   { id: "templates", label: "Шаблоны" },
   { id: "memos", label: "Памятки" },
+  { id: "documents", label: "Макеты" },
 ];
 
 export const KnowledgeBase = () => {
@@ -43,7 +42,7 @@ export const KnowledgeBase = () => {
           <div>
             {activeTab === "templates" && (
               <Card paddingBottom="l" paddingTop="l">
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-col gap-4">
                   <AttachedFile
                     action="download"
                     fileName="Акт выемки, 2 экз."
@@ -59,22 +58,46 @@ export const KnowledgeBase = () => {
                 </div>
               </Card>
             )}
-            {activeTab === "documents" && (
-              <Card  paddingBottom="l" paddingTop="l">
-                <div className="flex flex-col gap-4">
-                  <OrderDoc />
-                  <CuratorDoc />
-                </div>
-              </Card>
-            )}
             {activeTab === "memos" && (
               <Card  paddingBottom="l" paddingTop="l">
                 <div className="flex flex-col gap-4">
-                  <EventRules />
-                  <PhotoReportNotice />
+                <OrderDoc />
+                  <CuratorDoc />
+                  <PhotoDoc />
                 </div>
               </Card>
             )}
+            {activeTab === "documents" && (
+              <Card  paddingBottom="l" paddingTop="l">
+                <div className="flex flex-col gap-4">
+                <AttachedFile
+                    action="download"
+                    fileName="Бейдж цветной"
+                    onDownload={() => {}}
+                    className="pl-5"
+                  />
+                  <AttachedFile
+                    action="download"
+                    fileName="Роллап"
+                    onDownload={() => {}}
+                    className="pl-5"
+                  />
+                  <AttachedFile
+                    action="download"
+                    fileName="Манишка"
+                    onDownload={() => {}}
+                    className="pl-5"
+                  />
+                  <AttachedFile
+                    action="download"
+                    fileName="Листовка ДариЕду и Лента"
+                    onDownload={() => {}}
+                    className="pl-5"
+                  />
+                </div>
+              </Card>
+            )}
+            
           </div>
         </div>
       </TabPageLayoutNoGap>

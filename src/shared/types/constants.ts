@@ -1,8 +1,10 @@
-import { RequestStatus } from "@/widgets/Requests/DariEduRequestsWidget";
+import { RequestStatusForFilterBadges } from "@/widgets/Requests/DariEduRequestsWidget";
 import { BadgeVariant } from "../ui/Badge";
 
+type RequestStatus = Exclude<RequestStatusForFilterBadges, 'all'>
 export interface RequestItem {
   id: string;
+  num: string;
   name: string;
   category: string;
   status: RequestStatus;
@@ -18,17 +20,21 @@ export interface RequestItem {
     label: "Критическая",
     variant: "critical",
   },
-  pending: {
+  unprocessed: {
     label: "Не обработанная",
-    variant: "pending",
+    variant: "unprocessed",
   },
   new: {
     label: "Новая",
     variant: "new",
   },
-  completed: {
+  resolved: {
     label: "Выполненная",
-    variant: "completed",
+    variant: "resolved",
+   },
+   in_work: {
+    label: "Выполненная",
+    variant: "in_work",
   },
 };
 

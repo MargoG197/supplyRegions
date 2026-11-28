@@ -1,21 +1,14 @@
 // src/pages/campaigns/ReinstatePasswordPage.tsx
-
 import { TabPageLayout } from "@/shared/layouts/TabPageLayout";
 import { Card } from "@/shared/ui/Card";
 import { FormInput } from "@/shared/ui/Form/FormInput";
-import { useState } from "react";
-// import EyeIcon from "@/assets/icons/eye.svg?react";
-// import EyeOff from "@/assets/icons/eyeCrossed.svg?react";
+import { useEffect, useState } from "react";
 import { Button } from "@/shared/ui/Button";
 import { EmptyStateModal } from "@/shared/ui/EmptyStateModal";
-// import classNames from "classnames";
-// import { InfoBox } from "@/shared/ui/InfoBox";
-// import { useNavigate } from "react-router-dom";
-// import { PATHS } from "@/paths";
 
 export const ReinstatePasswordPage = () => {
-  const [email, setEmail] = useState("");
-  const [successModal, setSuccessModal]= useState(false)
+  const [email, setEmail] = useState("Example@mail.ru");
+  const [successModal, setSuccessModal] = useState(true);
   // const [password, setPassword] = useState("");
   // const [showPassword, setShowPassword] = useState(false);
 
@@ -28,25 +21,87 @@ export const ReinstatePasswordPage = () => {
 
   const handleSubmit = () => {};
   // const isPasswordValid = checks.every((check) => check.isValid);
-  const isEmailValid = true
+  const isEmailValid = true;
   // const isPasswordMatch = password.length > 0 && password === password2;
   // const isPasswordMismatch = password2.length > 0 && !isPasswordMatch;
+  const [timeLeft, setTimeLeft] = useState(60);
 
-  if (successModal) return (<EmptyStateModal showButton={false} bgColor="bg-light-gray-1" showOnBack={false} title="Восстановить пароль" open={successModal} onOpenChange={setSuccessModal} emptyTitle="Письмо уже в пути" subtitle={<p> В письме ссылка, по которой можно задать новый<br/>пароль.</p>} />);
+  // Логика таймера теперь здесь, где ей и место
+  useEffect(() => {
+    if (!successModal || timeLeft <= 0) return;
+    const timer = setInterval(() => setTimeLeft((prev) => prev - 1), 1000);
+    return () => clearInterval(timer);
+  }, [successModal, timeLeft]);
+
+  const handleResend = () => {
+    // Твоя логика отправки письма
+    setTimeLeft(60); // Перезапуск таймера
+  };
+
+  const formatTime = (s: number) => `0:${s < 10 ? "0" : ""}${s}`;
+
+  if (successModal && email)
+    return (
+      <EmptyStateModal
+        showMainButton={false}
+        showBottomButton={true}
+        buttonInfo={
+          <p
+            role="button"
+            className="w-full text-center font-bodytext-m text-light-gray-4 mt-3.5 cursor-pointer"
+            onClick={() => setSuccessModal(false)}
+          >
+            Вернуться ко входу в профиль
+          </p>
+        }
+        buttonAction={handleResend}
+        buttonDisabled={timeLeft > 0}
+        buttonText={
+          timeLeft > 0
+            ? `Повторная отправка через ${formatTime(timeLeft)}`
+            : "Письмо не пришло?"
+        }
+        bgColor="bg-light-gray-1"
+        showOnBack={false}
+        title="Восстановить пароль"
+        open={successModal}
+        onOpenChange={setSuccessModal}
+        emptyTitle="Письмо уже в пути"
+        subtitle={
+          <p>
+            Отправили письмо со ссылкой на {email}
+            <br />
+            для создания нового пароля.
+          </p>
+        }
+      />
+    );
   return (
     <TabPageLayout title="Восстановить пароль">
       <div className="w-full mx-auto">
-        <Card  title="Введите логин" titleGap="xs" titleFont="font-bodytext-m" paddingTop="l" paddingBottom="l" rounded="xs">
+        <Card
+          title="Введите логин"
+          titleGap="xs"
+          titleFont="font-bodytext-m"
+          paddingTop="l"
+          paddingBottom="l"
+          rounded="xs"
+        >
           <FormInput
             label="Логин"
             mode="email"
             placeholder="Example@mail.ru"
-            externalError={!isEmailValid && email.length ? "Указанного логина не существует" : null}
+            externalError={
+              !isEmailValid && email.length
+                ? "Указанного логина не существует"
+                : null
+            }
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
-          <p className="text-light-gray-5 font-caption-regular mt-1.5">Вам придёт письмо на указанную почту</p>
-         
+          <p className="text-light-gray-5 font-caption-regular mt-1.5">
+            Вам придёт письмо на указанную почту
+          </p>
         </Card>
         <Card
           rounded="none"
