@@ -4,6 +4,7 @@ import { StatusIcon } from "@/shared/ui/Form/StatusIcon";
 import { BaseModal } from "@/shared/ui/BaseModal";
 import { RequestStatusBaseCard } from "@/shared/ui/Form/RequestStatusBaseCard";
 import {
+  mockRequests,
   RequestItem,
 } from "@/shared/types/constants";
 import { Card } from "@/shared/ui/Card";
@@ -21,91 +22,6 @@ export type RequestStatusForFilterBadges =
   | "all"
 
 // const ALL_STATUSES = Object.keys(REQUEST_STATUS_MAP) as RequestStatus[];
-
-const mockRequests: RequestItem[] = [
-  {
-    id: "1",
-    num: 'APP-26-0004',
-    name: "Павел Гринёв",
-    category: "Пострадавший в режиме ЧС",
-    status: "resolved",
-    date: "с 05.10.2026",
-    isChecked: false,
-  },
-   {
-    id: "2",
-    num: 'APP-26-0002',
-    name: "Виктор Сазонов",
-    category: "Пенсионер",
-    status: "resolved",
-    date: "с 05.10.2026",
-    isChecked: false,
-  },
-  {
-    id: "3",
-    num: 'APP-26-0003',
-    name: "Ирина Соколова",
-    category: "Многодетная семья",
-    status: "critical",
-    date: "с 05.08.2026",
-    isChecked: false,
-  },
-  {
-    id: "4",
-    num: 'APP-26-0001',
-    name: "Людмила Соколова",
-    category: "Вынужденный переселенец",
-    status: "critical",
-    date: "с 05.08.2026",
-    isChecked: false,
-  },
-  {
-    id: "5",
-    num: 'APP-26-0002',
-    name: "Ольга Мельник",
-    category: "Пенсионер",
-    status: "critical",
-    date: "с 11.10.2026",
-    isChecked: false,
-  },
-  {
-    id: "6",
-    num: 'APP-26-0003',
-    name: "Павел Гринёв",
-    category: "Пострадавший в режиме ЧС",
-    status: "in_work",
-    date: "с 11.10.2026",
-    isChecked: false,
-  },
-  {
-    id: "7",
-    num: 'APP-26-0005',
-    name: "Ольга Мельник",
-    category: "Малоимущая семья",
-    status: "resolved",
-    date: "01.10.2026",
-    isChecked: false,
-  },
-  
-  {
-    id: "9",
-    num: 'APP-26-0007',
-    name: "Виктор Сазонов",
-    category: "Пенсионер",
-    status: "new",
-    date: "с 11.10.2026",
-    isChecked: false,
-  },
-  {
-    id: "8",
-    num: 'APP-26-0008',
-    name: "Ольга Мельник",
-    category: "Малоимущая семья",
-    status: "resolved",
-    date: "01.10.2026",
-    isChecked: false,
-  },
-];
 
 export const DariEduRequestsWidget = ({
   onSave,

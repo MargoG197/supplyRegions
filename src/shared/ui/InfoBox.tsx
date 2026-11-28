@@ -37,6 +37,8 @@ interface InfoBoxProps {
   textSize?: keyof typeof textSizeMap;
   onClose?: () => void;
   closeLabel?: string;
+  px?: string;
+  py?: string;
 }
 
 export const InfoBox = ({
@@ -48,6 +50,8 @@ export const InfoBox = ({
   textSize = 'caption',
   onClose,
   closeLabel = 'Закрыть',
+  px = 'px-3',
+  py = 'py-3.75',
 }: InfoBoxProps) => {
   const styles = variantStyles[variant];
   
@@ -58,9 +62,11 @@ export const InfoBox = ({
     <div
       className={classNames(
         styles.bg,
-        'rounded-xs py-3.75 px-3',
+        'rounded-xs',
         finalTextColor,
         onClose && 'relative pr-10',
+        px,
+        py,
         className,
       )}
     >

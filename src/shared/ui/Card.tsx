@@ -4,7 +4,6 @@ type TitleFont = 'font-headline-h2' | 'font-bodytext-m' | 'font-caption-regular'
 type TitleColorRole =
   | 'primary'    // основной текст
   | 'secondary'  // приглушённый
-  ;
 
 
 // Задаем опции для отступов
@@ -87,7 +86,7 @@ export const Card = ({
   return (
     <div 
       className={classNames(
-        'w-full max-w-125 min-h-14.25 mx-auto flex flex-col text-left items-start p-4',
+        'w-full max-w-125 min-h-14.25 mx-auto flex flex-col text-left items-start p-4 shrink-0',
         ptMap[paddingTop],
         pbMap[paddingBottom],
         borderTop && 'border-t-[0.33px]',

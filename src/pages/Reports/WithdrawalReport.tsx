@@ -121,7 +121,6 @@ export const WithdrawalReport = () => {
               mode="weight"
               step="0.1"
             />
-
             <div className="flex flex-col gap-2">
               <FormFileUpload
                 label="Акт (1 файл)"
@@ -134,7 +133,6 @@ export const WithdrawalReport = () => {
                 <AttachedFile onRemove={() => setActFile(null)} src={paper} />
               )}
             </div>
-
             {/* Фото (картинки, включая HEIC с iPhone) */}
             <FormFileUpload
               label={

@@ -14,7 +14,7 @@ export type ButtonVariant =
   | "btn-M-WhiteDefault"
   | "btn-M-WhiteClicked"
   | "btn-S-GreenDefault"
-  | "btn-S-GreenRevert"
+  | "btn-S-WhiteDefault"
   | "btn-S-GreenInactive";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

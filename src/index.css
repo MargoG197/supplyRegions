@@ -316,25 +316,25 @@
 
 /* ---------- S (маленькие) ---------- */
 @utility btn-S-GreenDefault {
-  @apply w-39.75 h-10.75 min-h-10.75 rounded-xs font-bodytext-m
+  @apply w-33.25 h-10.75 min-h-10.75 rounded-xs font-bodytext-m
     bg-light-brand-green text-light-gray-white
     cursor-pointer transition-[transform,filter,background-color,border-color] duration-150 ease-out
     active:scale-[0.98] active:brightness-95
     disabled:bg-light-gray-3 dark:disabled:bg-light-gray-5
     disabled:cursor-not-allowed disabled:active:scale-100 disabled:active:brightness-100;
 }
-@utility btn-S-GreenRevert {
-  @apply w-39.75 h-10.75 min-h-10.75 rounded-xs font-bodytext-m
+@utility btn-S-WhiteDefault {
+  @apply w-33.25 h-10.75 min-h-10.75 rounded-xs font-bodytext-regular
     border border-light-brand-green bg-light-gray-white text-light-gray-black
-    dark:font-bodytext-m dark:bg-light-gray-5 dark:border-light-gray-5 dark:text-light-gray-white
+   dark:bg-light-gray-5 dark:border-light-gray-5 dark:text-light-gray-white
     cursor-pointer transition-[transform,filter,background-color,border-color] duration-150 ease-out
     active:scale-[0.98] active:brightness-95
-    disabled:bg-light-gray-1 disabled:text-light-gray-4 disabled:border-light-gray-3
+     disabled:text-light-gray-3 
     dark:disabled:bg-light-gray-5 dark:disabled:text-light-gray-4 dark:disabled:border-light-gray-5
     disabled:cursor-not-allowed disabled:active:scale-100 disabled:active:brightness-100;
 }
 @utility btn-S-GreenInactive {
-  @apply w-39.75 h-10.75 min-h-10.75 rounded-xs font-bodytext-regular
+  @apply w-33.25 h-10.75 min-h-10.75 rounded-xs font-bodytext-regular
     bg-light-gray-3 text-light-gray-white dark:bg-light-gray-5 dark:text-light-gray-4
     cursor-not-allowed
     disabled:cursor-not-allowed;
