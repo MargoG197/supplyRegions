@@ -55,6 +55,7 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
   }, []);
 
   const handleTouchStart = (e: React.TouchEvent) => {
+    e.stopPropagation()
     if (!swipeToClose || !isOpen) return;
     const touch = e.touches[0];
     if (!touch) return;
@@ -64,6 +65,7 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
   };
 
   const handleMouseDown = (e: React.MouseEvent) => {
+    e.stopPropagation()
     if (!swipeToClose || !isOpen || e.button !== 0) return;
     if (!canStartSwipe(e.target as HTMLElement)) return;
     e.preventDefault();

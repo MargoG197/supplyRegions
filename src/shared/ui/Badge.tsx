@@ -7,6 +7,8 @@ export type BadgeVariant =
   | 'in_work' //сиреневая
   | 'new'      // Синий
   | 'resolved'   // Зеленый
+  | 'refused'
+  | 'unreachedCalls'
 
 export interface BadgeProps {
   /** Текст бейджа */
@@ -26,6 +28,8 @@ const variantClasses: Record<BadgeVariant, string> = {
   in_work: 'bg-light-violet-primary text-light-violet-secondary',
   new: 'bg-light-blue-primary border-light-blue-secondary text-light-blue-secondary-text', 
   resolved: 'bg-light-green-secondary text-light-green-secondary-text',
+  unreachedCalls: 'bg-light-green-secondary text-light-green-secondary-text',
+  refused: 'bg-light-green-secondary text-light-green-secondary-text',
 };
 
 

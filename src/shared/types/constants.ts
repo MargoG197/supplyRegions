@@ -8,12 +8,14 @@ export interface RequestItem {
   name: string;
   category: string;
   status: RequestStatus;
+  refusalReason?: string;
   address: string;
   date: string;
   isChecked: boolean;
   email: string;
   phoneNumber: string;
   story: string;
+  calls?: string[];
 }
 
 export const REQUEST_STATUS_MAP: Record<
@@ -36,6 +38,14 @@ export const REQUEST_STATUS_MAP: Record<
     label: "Выполненная",
     variant: "resolved",
   },
+   refused: {
+    label: "Выполненная",
+    variant: "refused",
+  },
+   unreachedCalls: {
+    label: "Выполненная",
+    variant: "unreachedCalls",
+  },
   in_work: {
     label: "В работе",
     variant: "in_work",
@@ -56,7 +66,8 @@ export const mockRequests: RequestItem[] = [
     name: "Павел Гринёв",
     category: "Пострадавший в режиме ЧС",
     address: "Новосибирск, Калининский, ул. Северных Огней, д.18, кв. 42.",
-    status: "resolved",
+    status: "refused",
+    refusalReason: "Адрес заявителя находится вне зоны обслуживания. Организовать доставку по указанному адресу не можем Адрес заявителя находится вне зоны обслуживания. Организовать доставку по указанному адресу не можем Адрес заявителя находится вне зоны обслуживания. Организовать доставку по указанному адресу не можем Адрес заявителя находится вне зоны обслуживания. Организовать доставку по указанному адресу не можем",
     date: "05.10.2026",
     isChecked: false,
     email: "testemail@mail.ru",
@@ -69,7 +80,8 @@ export const mockRequests: RequestItem[] = [
     name: "Виктор Сазонов",
     category: "Пенсионер",
     address: "Новосибирск, Калининский, ул. Северных Огней, д.18, кв. 42.",
-    status: "resolved",
+    status: "unreachedCalls",
+    calls: ['10.10.2026', '11.10.2026', '19.10.2026'],
     date: "05.10.2026",
     isChecked: false,
     email: "testemail@mail.ru",

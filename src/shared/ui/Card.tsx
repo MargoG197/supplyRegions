@@ -11,7 +11,7 @@ type Spacing = 'none' | 'xs' | 's' | 'm' | 'l' | 'xl';
 
 interface CardProps {
   /** Заголовок карточки (необязательный) */
-  title?: string;
+  title?: ReactNode;
     /** 
    * Размер и начертание шрифта заголовка. 
    * По умолчанию 'h3'.

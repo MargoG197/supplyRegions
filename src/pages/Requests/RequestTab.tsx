@@ -18,7 +18,7 @@ const handleGoBack = () => {
   return (
      <div className="flex flex-col min-h-screen bg-light-gray-1 dark:bg-light-gray-black">
       <BaseView title="Заявки" onOpenChange={()=>handleGoBack()}  marginAfterHeader={false} showOnBack={true}>
-      <Requests requests={requests} setRequests={setRequests}  mode="view" onCardClick={(id) => navigate(PATHS.REQUEST_DETAIL(id))} />
+      <Requests requests={requests} setRequests={setRequests} mode="view" onCardClick={(id) => navigate(PATHS.REQUEST_DETAIL(id))} />
       <TabBar />
       </BaseView>
      </div>

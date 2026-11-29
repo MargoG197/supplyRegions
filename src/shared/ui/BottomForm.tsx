@@ -1,7 +1,7 @@
 // src/shared/ui/BottomSheetForm/BottomForm.tsx
-import React, { useState } from 'react';
-import classNames from 'classnames';
-import { Button } from './Button';
+import React, { useRef, useState } from "react";
+import classNames from "classnames";
+import { Button } from "./Button";
 
 interface BottomFormProps {
   /** Заголовок шторки */
@@ -31,19 +31,21 @@ interface BottomFormProps {
 export const BottomForm: React.FC<BottomFormProps> = ({
   title,
   subtitle,
-  placeholder = 'Напишите здесь...',
+  placeholder = "Напишите здесь...",
   helperText,
   submitButtonText,
   maxLength = 200,
   minLength = 5,
-  initialValue = '',
+  initialValue = "",
   onSubmit,
   isLoading = false,
 }) => {
   const [value, setValue] = useState(initialValue);
   const [error, setError] = useState<string | null>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  const isButtonActive = value.trim().length >= minLength && value.length <= maxLength;
+  const isButtonActive =
+    value.trim().length >= minLength && value.length <= maxLength;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -54,14 +56,17 @@ export const BottomForm: React.FC<BottomFormProps> = ({
       await onSubmit(value);
     } catch (err) {
       console.error(err);
-      setError('Не удалось отправить данные. Попробуйте позже.');
+      setError("Не удалось отправить данные. Попробуйте позже.");
     }
   };
 
   return (
     <div
       className="bg-light-gray-white w-full max-w-125 mx-auto px-4 pt-2 pb-5 flex flex-col animate-slide-up"
-      onClick={(e) => e.stopPropagation()}
+      onClick={(e) => {
+        e.stopPropagation();
+        textareaRef.current?.blur();
+      }}
     >
       <h2 className="font-bodytext-m text-light-gray-black mb-4">{title}</h2>
       {subtitle && (
@@ -71,13 +76,15 @@ export const BottomForm: React.FC<BottomFormProps> = ({
       <form onSubmit={handleSubmit} className="flex flex-col mt-1.75">
         <div className="relative w-full">
           <textarea
+            onClick={(e) => e.stopPropagation()}
+            ref={textareaRef}
             value={value}
             onChange={(e) => setValue(e.target.value)}
             placeholder={placeholder}
             maxLength={maxLength}
             className={classNames(
               "w-full bg-light-gray-1 h-36 rounded-lg px-3 py-3.5 text-light-gray-black font-bodytext-regular ",
-              "placeholder:text-light-gray-4 focus:outline-none focus:ring-2 focus:ring-light-brand-green/50",
+              "placeholder:text-light-gray-4 focus:outline-none",
               "resize-none",
             )}
           />
@@ -105,13 +112,7 @@ export const BottomForm: React.FC<BottomFormProps> = ({
           variant="btn-B-GreenDefault-lg"
           type="submit"
           disabled={!isButtonActive || isLoading}
-          className='mt-3.5'
-          // className={classNames(
-          //   "w-full mt-4 rounded-lg font-bodytext-m transition-colors",
-          //   isButtonActive && !isLoading
-          //     ? "bg-light-brand-green text-white hover:bg-opacity-90"
-          //     : "bg-light-gray-3 text-white cursor-not-allowed",
-          // )}
+          className="mt-3.5"
         >
           {isLoading ? "Отправка..." : submitButtonText}
         </Button>

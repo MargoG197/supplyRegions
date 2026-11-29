@@ -30,11 +30,11 @@ export const Requests = ({
   mode = 'select', 
   onCardClick 
 }: RequestsProps) => {
-  const [selectedStatus, setSelectedStatus] = useState<RequestStatusForFilterBadges>('all');
+  const [selectedStatus, setSelectedStatus] = useState<RequestStatusForFilterBadges[]>(['all']);
   
   const visibleRequests = useMemo(() => {
-    if (!selectedStatus || selectedStatus === 'all') return requests;
-    return requests.filter((r) => selectedStatus === r.status);
+    if (!selectedStatus || selectedStatus.includes('all') ) return requests;
+    return requests.filter((r) => selectedStatus.includes(r.status));
   }, [requests, selectedStatus]);
 
   // Обработчик для режима выбора (select)
@@ -55,8 +55,9 @@ export const Requests = ({
   }, [onCardClick]);
 
   const handleToggle = (optionValue: RequestStatusForFilterBadges) => {
-    if (selectedStatus === optionValue) setSelectedStatus("all");
-    else setSelectedStatus(optionValue);
+    if (selectedStatus.includes(optionValue)) setSelectedStatus(["all"]);
+    else if (optionValue ===  "refused" || optionValue === "resolved" ) setSelectedStatus(["resolved", "refused", "unreachedCalls" ]);
+    else setSelectedStatus([optionValue]);
   };
 
   return (
@@ -65,7 +66,7 @@ export const Requests = ({
         <div className="flex flex-wrap gap-2 h-fit justify-start items-center w-full">
           <div className="flex flex-wrap gap-2">
             {status.map((option) => {
-              const isSelected = selectedStatus === option.value;
+              const isSelected = selectedStatus.includes(option.value);
               return (
                 <Chip
                   key={option.value}
@@ -84,7 +85,7 @@ export const Requests = ({
         </p>
       </div>
       
-      <div className="flex rounded-xs flex-col justify-start items-start max-h-[77%] overflow-y-auto gap-4 p-4 mb-1 bg-light-gray-white">
+      <div className="flex rounded-xs  flex-col justify-start items-start max-h-[77%] overflow-y-auto gap-4 p-4 mb-1 bg-light-gray-white">
         {visibleRequests.map((r) => (
           <RequestStatusBaseCard
             key={r.id}

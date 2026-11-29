@@ -4,43 +4,52 @@ import ClipIcon from "~assets/icons/paper.clip.svg?react";
 import CameraIcon from "~assets/icons/camera.svg?react";
 
 type FileMode = "document" | "image";
+type BorderColor = "border-light-brand-green" | "border-light-error-red border-2"
 
 interface FormFileUploadProps {
   label: React.ReactNode;
   buttonText: string;
   /** Режим: document (PDF, Word, Excel) или image (JPEG, PNG, HEIC) */
   mode?: FileMode;
+  icon?: FileMode;
   /** Максимальное количество файлов (для фото = 3, для акта = 1) */
   maxFiles?: number;
   /** Колбэк при выборе файлов */
   onFilesSelect?: (files: File[]) => void;
   gap?: string;
+  className?: string;
+  borderColor?: BorderColor;
 }
 
 // Предустановленные настройки для каждого режима
-const MODE_CONFIG = {
-  document: {
-    icon: <ClipIcon />,
-    accept:
-      ".pdf,.doc,.docx,.xls,.xlsx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-    multiple: false,
-  },
-  image: {
-    icon: <CameraIcon />,
-    accept: "image/*",
-    multiple: true,
-  },
-};
 
 export const FormFileUpload = ({
   label,
   buttonText,
   mode = "document",
+  icon = "document",
   maxFiles,
   onFilesSelect,
   gap,
+  className,
+  borderColor = "border-light-brand-green",
 }: FormFileUploadProps) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const MODE_CONFIG = {
+    document: {
+      icon: icon === "document" ? <ClipIcon /> : <CameraIcon />,
+      accept:
+        ".pdf,.doc,.docx,.xls,.xlsx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      multiple: false,
+    },
+    image: {
+      icon: icon === "document" ? <ClipIcon /> : <CameraIcon />,
+      accept: "image/*",
+      multiple: true,
+    },
+  };
+
   const config = MODE_CONFIG[mode];
 
   const handleButtonClick = () => {
@@ -61,7 +70,7 @@ export const FormFileUpload = ({
   };
 
   return (
-    <div className="flex flex-col gap-1.5 items-start">
+    <div className={classNames("flex flex-col gap-1.5 items-start", className) }>
       <label className="font-caption-regular font-medium text-light-gray-black dark:text-light-gray-1">
         {label}
       </label>
@@ -80,8 +89,9 @@ export const FormFileUpload = ({
         onClick={handleButtonClick}
         className={classNames(
           "w-fit h-10.75 pl-4.5 pr-4 flex items-center justify-start rounded-xs transition-colors",
-          "bg-transparent border border-light-brand-green text-light-gray-black dark:text-light-gray-white",
+          "bg-transparent border text-light-gray-black dark:text-light-gray-white",
           "hover:bg-green-50 dark:hover:bg-green-900/20 active:scale-[0.99]",
+          borderColor,
         )}
       >
         <div

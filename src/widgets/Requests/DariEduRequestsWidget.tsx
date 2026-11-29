@@ -20,6 +20,8 @@ export type RequestStatusForFilterBadges =
   | "resolved"
   | "in_work"
   | "all"
+  | "refused"
+  | "unreachedCalls"
 
 // const ALL_STATUSES = Object.keys(REQUEST_STATUS_MAP) as RequestStatus[];
 
