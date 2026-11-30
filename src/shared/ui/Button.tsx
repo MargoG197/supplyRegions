@@ -15,7 +15,8 @@ export type ButtonVariant =
   | "btn-M-WhiteClicked"
   | "btn-S-GreenDefault"
   | "btn-S-WhiteDefault"
-  | "btn-S-GreenInactive";
+  | "btn-S-GreenInactive"
+  | "btn-plain";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Вариант стилизации из вашего index.css */

@@ -7,7 +7,7 @@ const textSizeMap = {
   label: 'font-label-regular',
 } as const;
 
-type InfoBoxVariant = 'warning' | 'error';
+type InfoBoxVariant = 'warning' | 'error' | 'info';
 
 // Карта стилей для разных вариантов
 const variantStyles: Record<InfoBoxVariant, {
@@ -25,6 +25,11 @@ const variantStyles: Record<InfoBoxVariant, {
     defaultFont: 'text-light-error-red-secondary',
     iconColor: 'text-light-error-red-secondary',
   },
+  info: {
+    bg: 'bg-light-blue-info-bg', 
+    defaultFont: 'light-blue-secondary-text',
+    iconColor: 'light-blue-secondary-text',
+  }
 };
 
 interface InfoBoxProps {
@@ -61,6 +66,7 @@ export const InfoBox = ({
   return (
     <div
       className={classNames(
+        'shrink-0',
         styles.bg,
         'rounded-xs',
         finalTextColor,

@@ -19,6 +19,7 @@ interface FormSelectProps {
   value: string;
   onChange: (value: string) => void;
   className?: string;
+  disabled?: boolean;
 }
 
 export const FormSelect = ({
@@ -29,6 +30,7 @@ export const FormSelect = ({
   value,
   onChange,
   className,
+  disabled = false,
 }: FormSelectProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -43,6 +45,7 @@ export const FormSelect = ({
         setIsOpen(false);
       }
     };
+
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
@@ -57,14 +60,20 @@ export const FormSelect = ({
       )}
       ref={dropdownRef}
     >
-      <label className="font-caption-regular text-light-gray-black dark:text-light-gray-1">
+      <label
+        className={classNames(
+          "font-caption-regular text-light-gray-black dark:text-light-gray-1",
+          disabled && "opacity-50",
+        )}
+      >
         {label}
       </label>
 
       <div className="relative w-full">
         <button
           type="button"
-          onClick={() => setIsOpen(!isOpen)}
+          onClick={() => !disabled && setIsOpen(!isOpen)}
+          disabled={disabled}
           className={classNames(
             "w-full h-13.75 px-3 pt-1 bg-light-gray-1 dark:bg-light-gray-6 rounded-xs outline-none text-left flex flex-col justify-center transition-colors",
             !selectedOption
@@ -97,7 +106,7 @@ export const FormSelect = ({
           />
         </div>
         {isOpen && (
-          <div className="absolute w-full bg-light-gray-white dark:bg-light-gray-7-logo border border-light-gray-2 dark:border-light-gray-6 rounded-xs shadow-lg max-h-69.75 overflow-y-auto">
+          <div className="z-10 absolute w-full bg-light-gray-white dark:bg-light-gray-7-logo border border-light-gray-2 dark:border-light-gray-6 rounded-xs shadow-lg max-h-69.75 overflow-y-auto">
             {options.map((opt) => (
               <button
                 key={opt.value}
@@ -112,10 +121,11 @@ export const FormSelect = ({
                 )}
               >
                 <div
-                className={classNames(
-                  "font-bodytext-regular min-h-6 truncate block w-full min-w-0 text-light-gray-black dark:text-light-gray-white",
-                  opt.value === value ? "max-w-[90%]" :"max-w-[97%]",
-                )}>
+                  className={classNames(
+                    "font-bodytext-regular min-h-6 truncate block w-full min-w-0 text-light-gray-black dark:text-light-gray-white",
+                    opt.value === value ? "max-w-[90%]" : "max-w-[97%]",
+                  )}
+                >
                   {opt.label}
                 </div>
                 {opt.description && (

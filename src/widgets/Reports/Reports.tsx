@@ -1,0 +1,23 @@
+
+import { mockReportsData } from "@/shared/types/constants";
+import { ReportCard } from "@/shared/ui/ReportCard";
+
+// interface ReportsProps {
+//   requests: RequestItem[];
+//   /** Режим работы: просмотр (клик открывает) или выбор (клик выбирает) */
+//   mode?: 'view' | 'select';
+//   /** Колбэк для режима 'select' (выбор карточки) */
+//   setRequests?: Dispatch<SetStateAction<RequestItem[]>>;
+//   /** Колбэк для режима 'view' (клик по карточке для открытия) */
+//   onCardClick?: (id: string) => void;
+// }
+
+export const Reports = () => {
+  return (
+    <div className="flex rounded-xs gap-4 flex-col justify-start items-start max-h-[87%] overflow-auto px-4 py-5 mb-1 bg-light-gray-white">
+      {mockReportsData.map((data) => (
+        <ReportCard report={data} />
+      ))}
+    </div>
+  );
+};

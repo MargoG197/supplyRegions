@@ -19,6 +19,7 @@ interface FormFileUploadProps {
   gap?: string;
   className?: string;
   borderColor?: BorderColor;
+  disabled?: boolean;
 }
 
 // Предустановленные настройки для каждого режима
@@ -33,6 +34,7 @@ export const FormFileUpload = ({
   gap,
   className,
   borderColor = "border-light-brand-green",
+  disabled = false,
 }: FormFileUploadProps) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -76,6 +78,7 @@ export const FormFileUpload = ({
       </label>
 
       <input
+        disabled={disabled}
         type="file"
         ref={fileInputRef}
         onChange={handleFileChange}
@@ -87,10 +90,11 @@ export const FormFileUpload = ({
       <button
         type="button"
         onClick={handleButtonClick}
+        disabled={disabled}
         className={classNames(
           "w-fit h-10.75 pl-4.5 pr-4 flex items-center justify-start rounded-xs transition-colors",
-          "bg-transparent border text-light-gray-black dark:text-light-gray-white",
-          "hover:bg-green-50 dark:hover:bg-green-900/20 active:scale-[0.99]",
+          "bg-transparent border ",
+          disabled ? "text-light-gray-3 cursor-not-allowed" : "cursor-pointer text-light-gray-black dark:text-light-gray-white hover:bg-green-50 dark:hover:bg-green-900/20 active:scale-[0.99]",
           borderColor,
         )}
       >

@@ -13,11 +13,13 @@ export interface ChipProps {
   disabled?: boolean;
   className?: string;
   selectedBackground?: string
-  bgColor?: "bg-light-gray-1" | "bg-none"
+  bgColor?: "bg-light-gray-1" | "bg-none" | "bg-light-gray-white" | "bg-light-brand-green"
+  labelColor?: "text-light-gray-white" |"text-light-gray-black"
 }
 
 export const Chip = ({
   label,
+  labelColor = "text-light-gray-black",
   icon,
   actionIcon,
   onClick,
@@ -31,7 +33,7 @@ export const Chip = ({
   const isInteractive = Boolean(onClick);
 
   const baseClasses = classNames(
-    'inline-flex items-center gap-1.25 px-3 h-6 rounded-full transition-colors font-label-regular ',
+    'shrink-0 inline-flex items-center gap-1.25 px-3 h-6 rounded-full transition-colors font-label-regular ',
     selected
       ? ' text-light-gray-white ' + selectedBackground
       : ' dark:bg-light-gray-6 text-light-gray-black dark:text-light-gray-white ' + bgColor,
@@ -49,7 +51,7 @@ export const Chip = ({
   const content = (
     <>
       {icon && <span className={classNames('shrink-0 mr-1', iconColor)}>{icon}</span>}
-      <span>{label}</span>
+      <span className={labelColor}>{label}</span>
       {actionIcon && (
         <span
           role="button"

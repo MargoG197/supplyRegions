@@ -138,6 +138,7 @@ function reducer(state: State, action: Action): State {
 
 /** «Плоская зона» — между этими путями анимации нет */
 const isPlainPath = (path: string) =>
+  path === PATHS.REPORTS.ROOT ||
   path === PATHS.CURATOR.MAIN ||
   path === PATHS.REQUESTS ||
   path.startsWith(`${PATHS.REQUESTS}/`);

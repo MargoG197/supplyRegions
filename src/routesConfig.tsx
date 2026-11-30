@@ -18,6 +18,7 @@ import { InfoLetterReport } from "./pages/Reports/InfoLetterReport";
 import { LoginPage } from "./pages/Login/LoginPage";
 import { ReinstatePasswordPage } from "./pages/ReinstatePassword/ReinstatePassword";
 import { RequestDetailPage } from "./pages/Requests/RequestDetailPage";
+import { ReportDetailPage } from "./pages/Reports/ReportDetailPage";
 
 export const router = createBrowserRouter([
   {
@@ -59,6 +60,7 @@ export const router = createBrowserRouter([
             index: true, 
             element: <ReportsTab /> 
           },
+          { path: ':id', element: <ReportDetailPage /> },
           { 
             path: "withdrawal", 
             element: <WithdrawalReport /> 

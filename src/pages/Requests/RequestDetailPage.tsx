@@ -14,13 +14,14 @@ import { ConfirmModal } from "@/shared/ui/ConfirmModal";
 import { useState } from "react";
 import { RefuseRequestWidget } from "../../widgets/Requests/RefuseRequestWidget";
 import { UnreachedCallWidget } from "../../widgets/Requests/UnreachedCallWidget";
+import { EmptyState } from "@/shared/ui/EmptyState";
 
 export const RequestDetailPage = () => {
   const [isOpenResolveRequest, setIsOpenResolveRequest] = useState(false);
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const location = useLocation();
-  const request = mockRequests.find((r) => r.num === id || r.id === id);
+  const request = mockRequests.find((r) => r.num == id || r.id == id);
 
   const handleGoBack = () => {
     if (location.key === "default") {
@@ -31,12 +32,7 @@ export const RequestDetailPage = () => {
   };
 
   if (!request) {
-    return (
-      <div className="p-4 flex flex-col gap-4">
-        <p>Заявка не найдена</p>
-        <Button onClick={handleGoBack}>← Назад к списку</Button>
-      </div>
-    );
+    return <EmptyState title="Здесь будут детали заявки" onBack={handleGoBack} />;
   }
 
   const badgeInfo = REQUEST_STATUS_MAP[request?.status];
@@ -187,25 +183,59 @@ export const RequestDetailPage = () => {
               titleGap="none"
               className="font-caption-regular"
             >
-               <div className="flex w-full justify-between font-caption-regular"><p>Попытки дозвона</p><p>{request.calls?.length} из 3</p></div>
-              
+              <div className="flex w-full justify-between font-caption-regular">
+                <p>Попытки дозвона</p>
+                <p>{request.calls?.length} из 3</p>
+              </div>
+
               <div className="flex w-full gap-2 mt-4">
-                <div className={classNames("w-[33%] h-2 border-light-brand-green border-2 rounded-2xl", request.calls[0] && "bg-light-brand-green" )}></div>
-                <div className={classNames("w-[33%] h-2 border-light-brand-green border-2 rounded-2xl", request.calls[1] && "bg-light-brand-green")}></div>
-                <div className={classNames("w-[33%] h-2 border-light-brand-green border-2 rounded-2xl", request.calls[2] && "bg-light-brand-green" )}></div>
+                <div
+                  className={classNames(
+                    "w-[33%] h-2 border-light-brand-green border-2 rounded-2xl",
+                    request.calls[0] && "bg-light-brand-green",
+                  )}
+                ></div>
+                <div
+                  className={classNames(
+                    "w-[33%] h-2 border-light-brand-green border-2 rounded-2xl",
+                    request.calls[1] && "bg-light-brand-green",
+                  )}
+                ></div>
+                <div
+                  className={classNames(
+                    "w-[33%] h-2 border-light-brand-green border-2 rounded-2xl",
+                    request.calls[2] && "bg-light-brand-green",
+                  )}
+                ></div>
               </div>
               <div className="flex flex-col gap-2 mt-1.75 mb-4">
-                {request.calls[0] && <div className="flex w-full justify-between"><p>Первая попытка</p><p className="text-light-gray-black">{request.calls[0]}</p></div>}
-                {request.calls[1] && <div className="flex w-full justify-between"><p>Вторая попытка</p><p className="text-light-gray-black">{request.calls[1]}</p></div>}
-                { request.calls[2] && <div className="flex w-full justify-between"><p>Третья попытка</p><p className="text-light-gray-black">{request.calls[2]}</p></div>}
+                {request.calls[0] && (
+                  <div className="flex w-full justify-between">
+                    <p>Первая попытка</p>
+                    <p className="text-light-gray-black">{request.calls[0]}</p>
+                  </div>
+                )}
+                {request.calls[1] && (
+                  <div className="flex w-full justify-between">
+                    <p>Вторая попытка</p>
+                    <p className="text-light-gray-black">{request.calls[1]}</p>
+                  </div>
+                )}
+                {request.calls[2] && (
+                  <div className="flex w-full justify-between">
+                    <p>Третья попытка</p>
+                    <p className="text-light-gray-black">{request.calls[2]}</p>
+                  </div>
+                )}
               </div>
-                <div
-                  className="flex h-17.5 px-4 py-3.75
+              <div
+                className="flex h-17.5 px-4 py-3.75
                  overflow-scroll rounded-xs font-caption-regular
-                bg-light-gray-1 items-start text-light-gray-black tracking-normal" 
-                >
-                  Переоткрывать заявки могут только<br/> сотрудники Фонда.
-                </div>
+                bg-light-gray-1 items-start text-light-gray-black tracking-normal"
+              >
+                Переоткрывать заявки могут только
+                <br /> сотрудники Фонда.
+              </div>
             </Card>
           )}
           <Card

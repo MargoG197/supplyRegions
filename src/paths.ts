@@ -23,6 +23,7 @@ export const PATHS = {
     DISTRIBUTION: "/reports/distribution",
     DISTRIBUTION_REPORT: "/reports/distribution-report",
     INFO_LETTER_REPORT: "/reports/info-letter-report",
+    REPORT_DETAIL: (id: string|number) => `/reports/${id}`,
   },
 
   // Заявки

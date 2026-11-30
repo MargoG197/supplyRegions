@@ -33,6 +33,7 @@
   --color-light-violet-secondary: #260061;
   --color-light-blue-primary: #BCDFFE;
   --color-light-blue-secondary: #AACBEA;
+  --color-light-blue-info-bg: #CAE6FF;
   --color-light-blue-secondary-text: #00407B;
   --color-light-bg-warning-secondary: #fff1c2;
   --color-light-bg-warning-secondary-hover: #ffe8a3;
@@ -221,6 +222,13 @@
 } */
 
 /* ---------- B (большие, full-width) ---------- */
+@utility  @utility btn-plain {
+  @apply w-full h-10.75 min-h-10.75 rounded-xs font-bodytext-m
+     text-light-gray-4
+     transition-[color,background-color] duration-150 ease-out
+     active:text-light-gray-6
+     disabled:cursor-not-allowed;
+}
 @utility btn-B-GreenDefault {
   @apply w-full max-w-89.5 h-10.75 min-h-10.75 rounded-xs font-bodytext-m
     bg-light-brand-green text-light-gray-white

@@ -14,6 +14,7 @@ import { PATHS } from "@/paths";
 import { Card } from "@/shared/ui/Card";
 import paper from "@/assets/paper.jpg";
 import { ConfirmModal } from "@/shared/ui/ConfirmModal";
+import { mockStores } from "@/shared/types/constants";
 
 export const WithdrawalReport = () => {
   const [address, setAddress] = useState("");
@@ -23,44 +24,6 @@ export const WithdrawalReport = () => {
   const [photos, setPhotos] = useState<File[]>([]);
   const [isOpenSuccess, setIsOpenSuccess] = useState(false);
   // Тестовые данные для селекта
-  const mockStores = [
-    {
-      value: "102",
-      label: "Ярославское ш., 54",
-      description: "Лента №102 Москва, гипер",
-    },
-    {
-      value: "103",
-      label: "пл. Свободы, д. 2, кор. ч. 1, ТЦ Воскресеymz jhfjh",
-      description: "Лента №103 МО, Наро-Фоминск, гипер",
-    },
-    {
-      value: "104",
-      label: "МКАД 47-й км, стр. 1",
-      description: "Лента №104 Москва, д. Говорово, гипер",
-    },
-    {
-      value: "105",
-      label: "ш. Дмитровское, д.163а, кор.1",
-      description: "Лента №105 Москва, гипер",
-    },
-    {
-      value: "106",
-      label: "7-я Кожуховская улица, 9",
-      description: "Лента №106 Москва, гипер",
-    },
-    {
-      value: "7",
-      label: "Николая Островского, 150",
-      description: "Лента №105",
-    },
-    { value: "8", label: "Победы, 14", description: "Магнит №102" },
-    {
-      value: "9",
-      label: "Николая Островского, 152",
-      description: "Лента №106",
-    },
-  ];
 
   const removePhoto = (index: number) => {
     setPhotos((prev) => prev.filter((_, i) => i !== index));
@@ -121,7 +84,7 @@ export const WithdrawalReport = () => {
               mode="weight"
               step="0.1"
             />
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-2 shrink-0">
               <FormFileUpload
                 label="Акт (1 файл)"
                 buttonText="Прикрепить акт"
@@ -147,7 +110,7 @@ export const WithdrawalReport = () => {
               gap={"mr-3"}
             />
             {photos.length > 0 && (
-              <div className="flex gap-2 overflow-x-auto pb-2">
+              <div className="flex gap-2 overflow-x-auto pb-2 shrink-0">
                 {photos.map((photo, index) => (
                   <AttachedPhoto
                     key={`${photo.name}-${index}`}

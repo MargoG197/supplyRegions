@@ -181,3 +181,120 @@ export const mockRequests: RequestItem[] = [
     story: 'Ребенок нуждается в постоянном дорогостоящем лечении и реабилитации. Все семейные сбережения идут на медицинские услуги, специальные смеси и лекарства, поэтому на другие нужды денег почти не остаётся.'
   },
 ];
+
+
+export type CardStatus = 'Доступно редактирование' | 'Только просмотр';
+export type ObjectType = 'Выемка' | 'Погрузка' | 'Разгрузка';
+
+export interface IReportsData {
+  id: string;
+  type: ObjectType;
+  status: CardStatus;
+  address: {
+   value: string,
+      label: string,
+      description:string
+  }
+  date: string;        // формат DD.MM.YYYY
+  weight: string;      // например "83.6 кг"
+  submitted: string;   // "Подам 07.11.2026"
+  edit_deadline: string | null; // null если редактирование недоступно
+}
+
+export const mockReportsData: IReportsData[] = [
+  {
+    id: '1',
+    "type": "Выемка",
+    "status": "Доступно редактирование",
+   address: {
+      value: "1111",
+      label: "пл. Свободы, д. 2, кор. ч. 1, ТЦ Воскресенский Пассаж",
+      description: "Лента №103 МО, Наро-Фоминск, гипер",
+    },
+    "date": "07.11.2026",
+    "weight": "83.6 кг",
+    "submitted": "Подан 07.11.2026",
+    "edit_deadline": "Редактирование включительно до 20.11.2026"
+  },
+  {
+    id: '2',
+    "type": "Выемка",
+    "status": "Доступно редактирование",
+     address: {
+      value: "1113",
+      label: "МКАД 47-й км, стр. 1",
+      description: "Лента №104 Москва, д. Говорово, гипе",
+    },
+    "date": "07.11.2026",
+    "weight": "83.6 кг",
+    "submitted": "Подан 07.11.2026",
+    "edit_deadline": "Редактирование включительно до 21.11.2026"
+  },
+  {
+    id: '3',
+    "type": "Выемка",
+    "status": "Только просмотр",
+     address: {
+      value: "14",
+      label: "Ярославское ш., 54",
+      description: "Лента №102 Москва, гипер",
+    },
+    "date": "07.11.2026",
+    "weight": "183.6 кг",
+    "submitted": "Подан 07.11.2026",
+    "edit_deadline": null
+  },
+  {
+    id: '4',
+    type: 'Выемка',
+    status: 'Только просмотр',
+    address: {
+      value: "14664",
+      label: "7-я Кожуховская улица, 9",
+      description: "Лента №106 Москва, гипер",
+    },
+    date: '09.10.2026',
+    weight: '183.6 кг',
+    submitted: 'Подам 09.10.2026',
+    edit_deadline: null,
+  },
+]
+
+  export const mockStores = [
+    {
+      value: "102",
+      label: "Ярославское ш., 54",
+      description: "Лента №102 Москва, гипер",
+    },
+    {
+      value: "103",
+      label: "пл. Свободы, д. 2, кор. ч. 1, ТЦ Воскресеymz jhfjh",
+      description: "Лента №103 МО, Наро-Фоминск, гипер",
+    },
+    {
+      value: "104",
+      label: "МКАД 47-й км, стр. 1",
+      description: "Лента №104 Москва, д. Говорово, гипер",
+    },
+    {
+      value: "105",
+      label: "ш. Дмитровское, д.163а, кор.1",
+      description: "Лента №105 Москва, гипер",
+    },
+    {
+      value: "106",
+      label: "7-я Кожуховская улица, 9",
+      description: "Лента №106 Москва, гипер",
+    },
+    {
+      value: "7",
+      label: "Николая Островского, 150",
+      description: "Лента №105",
+    },
+    { value: "8", label: "Победы, 14", description: "Магнит №102" },
+    {
+      value: "9",
+      label: "Николая Островского, 152",
+      description: "Лента №106",
+    },
+  ];
