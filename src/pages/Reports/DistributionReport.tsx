@@ -164,7 +164,7 @@ export const DistributionReport = () => {
                 gap={"mr-3.5"}
               />
               {actFile && (
-                <AttachedFile onRemove={() => setActFile(null)} src={paper} />
+                <AttachedFile file={actFile} onRemove={() => setActFile(null)} src={paper} />
               )}
             </div>
 

@@ -222,7 +222,7 @@
 } */
 
 /* ---------- B (большие, full-width) ---------- */
-@utility  @utility btn-plain {
+@utility btn-plain {
   @apply w-full h-10.75 min-h-10.75 rounded-xs font-bodytext-m
      text-light-gray-4
      transition-[color,background-color] duration-150 ease-out

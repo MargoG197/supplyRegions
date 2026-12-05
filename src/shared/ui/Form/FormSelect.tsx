@@ -20,6 +20,8 @@ interface FormSelectProps {
   onChange: (value: string) => void;
   className?: string;
   disabled?: boolean;
+  /** Текст ошибки. Если передан — отображается вместо hint */
+  error?: string;
 }
 
 export const FormSelect = ({
@@ -31,6 +33,7 @@ export const FormSelect = ({
   onChange,
   className,
   disabled = false,
+  error,
 }: FormSelectProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -144,11 +147,16 @@ export const FormSelect = ({
         )}
       </div>
 
-      {/* Подсказка под полем */}
-      {hint && (
-        <span className="font-caption-regular text-light-gray-5 dark:text-light-gray-4">
-          {hint}
+      {error ? (
+        <span className="font-caption-regular text-light-error-red">
+          {error}
         </span>
+      ) : (
+        hint && (
+          <span className="font-caption-regular text-light-gray-5 dark:text-light-gray-4">
+            {hint}
+          </span>
+        )
       )}
     </div>
   );

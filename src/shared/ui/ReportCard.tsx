@@ -10,7 +10,7 @@ const navigate = useNavigate();
 
 
   return (
-    <div role="button" onClick={() => navigate(PATHS.REPORTS.REPORT_DETAIL(report.id))} className="flex shrink-0 flex-col gap-3 items-start w-full h-fit px-3 pt-4 pb-3.5 bg-light-gray-1 rounded-xs font-caption-regular">
+    <div role="button" onClick={() => navigate(PATHS.REPORTS.REPORT_DETAIL(report.id))} className="flex shrink-0 flex-col gap-3 cursor-pointer items-start w-full h-fit px-3 pt-4 pb-3.5 bg-light-gray-1 rounded-xs font-caption-regular">
       <div className="flex justify-between w-full">
         <Chip label={report.type} bgColor="bg-light-gray-white" />
         <Chip
