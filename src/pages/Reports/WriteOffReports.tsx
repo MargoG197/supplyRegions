@@ -1,5 +1,5 @@
 
-import { mockReportsData } from "@/shared/types/constants";
+import { mockWriteOffReportsData } from "@/shared/types/constants";
 import { ReportCard } from "@/shared/ui/ReportCard";
 
 // interface ReportsProps {
@@ -12,11 +12,11 @@ import { ReportCard } from "@/shared/ui/ReportCard";
 //   onCardClick?: (id: string) => void;
 // }
 
-export const Reports = () => {
+export const WriteOffReports = () => {
   return (
-    <div className="flex rounded-xs gap-4 flex-col justify-start items-start max-h-[87%] overflow-auto px-4 py-5 mb-1 bg-light-gray-white">
-      {mockReportsData.map((data) => (
-        <ReportCard report={data} />
+    <div className="flex rounded-xs gap-4 flex-col justify-start items-start max-h-[93%] overflow-auto px-4 py-5 mb-1 bg-light-gray-white">
+      {mockWriteOffReportsData.map((data) => (
+        <ReportCard report={data} key={data.id+'writeoff'} />
       ))}
     </div>
   );

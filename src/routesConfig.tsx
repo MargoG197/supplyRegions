@@ -19,6 +19,9 @@ import { LoginPage } from "./pages/Login/LoginPage";
 import { ReinstatePasswordPage } from "./pages/ReinstatePassword/ReinstatePassword";
 import { RequestDetailPage } from "./pages/Requests/RequestDetailPage";
 import { ReportDetailPage } from "./pages/Reports/ReportDetailPage";
+import { WriteOffReports } from "./pages/Reports/WriteOffReports";
+import { WithdrawalReports } from "./pages/Reports/WithdrawalReports";
+import { DistrubutionReports } from "./pages/Reports/DistrubutionReports";
 
 export const router = createBrowserRouter([
   {
@@ -53,43 +56,42 @@ export const router = createBrowserRouter([
         path: PATHS.PROFILE, 
         element: <Profile /> 
       },
+      
+      // --- БЛОК ОТЧЕТОВ (ReportsTab выступает как Layout) ---
       {
         path: PATHS.REPORTS.ROOT,
+        element: <ReportsTab />, // Оборачивает все вкладки в табы и TabBar
         children: [
-          { 
-            index: true, 
-            element: <ReportsTab /> 
-          },
-          { path: ':id', element: <ReportDetailPage /> },
-          { 
-            path: "withdrawal", 
-            element: <WithdrawalReport /> 
-          },
-          { 
-            path: "write-off", 
-            element: <WriteOffReport /> 
-          },
-          { 
-            path: "distribution", 
-            element: <Distribution /> 
-          },
-           { 
-            path: "distribution-report", 
-            element: <DistributionReport /> 
-          },
-           { 
-            path: "info-letter-report", 
-            element: <InfoLetterReport /> 
-          },
+          // Автоматический редирект с /reports на /reports/withdrawals
+          { index: true, element: <Navigate to="withdrawals" replace /> },
+
+          // Новые вкладки (списки)
+          { path: "withdrawals", element: <WithdrawalReports /> },
+          { path: "writes-off", element: <WriteOffReports /> },
+          { path: "distributions", element: <DistrubutionReports /> },
+
+          // Старые страницы (сохранены)
+          { path: "withdrawal", element: <WithdrawalReport /> },
+          { path: "write-off", element: <WriteOffReport /> },
+          { path: "distribution", element: <Distribution /> },
+          { path: "distribution-report", element: <DistributionReport /> },
+          { path: "info-letter-report", element: <InfoLetterReport /> },
+
+          // Страницы деталей (сохранены)
+          { path: "withdrawal/:id", element: <ReportDetailPage /> },
+          { path: "write-off/:id", element: <ReportDetailPage /> },
+          { path: "distribution/:id", element: <ReportDetailPage /> },
+          { path: "info-letter/:id", element: <ReportDetailPage /> },
         ]
       },
       
+      // --- БЛОК ЗАЯВОК ---
       { 
         path: PATHS.REQUESTS, 
         children: [
-       { index: true, element: <RequestTab /> },
-       { path: ':id', element: <RequestDetailPage /> },
-  ], 
+          { index: true, element: <RequestTab /> },
+          { path: ':id', element: <RequestDetailPage /> },
+        ], 
       },
       
       { 

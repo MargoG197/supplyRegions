@@ -16,6 +16,7 @@ export interface RequestItem {
   phoneNumber: string;
   story: string;
   calls?: string[];
+  reasons?: string[]
 }
 
 export const REQUEST_STATUS_MAP: Record<
@@ -184,13 +185,13 @@ export const mockRequests: RequestItem[] = [
 
 
 export type CardStatus = 'Доступно редактирование' | 'Только просмотр';
-export type ObjectType = 'Выемка' | 'Погрузка' | 'Разгрузка';
+export type ObjectType = 'Выемка' | 'Списание' | 'Инфописьмо' | 'Ведомость';
 
 export interface IReportsData {
   id: string;
   type: ObjectType;
   status: CardStatus;
-  address: {
+  address?: {
    value: string,
       label: string,
       description:string
@@ -199,50 +200,51 @@ export interface IReportsData {
   weight: string;      // например "83.6 кг"
   submitted: string;   // "Подам 07.11.2026"
   edit_deadline: string | null; // null если редактирование недоступно
+  reasons?: string[]
 }
 
 export const mockReportsData: IReportsData[] = [
   {
     id: '1',
-    "type": "Выемка",
-    "status": "Доступно редактирование",
+    type: "Выемка",
+    status: "Доступно редактирование",
    address: {
       value: "1111",
       label: "пл. Свободы, д. 2, кор. ч. 1, ТЦ Воскресенский Пассаж",
       description: "Лента №103 МО, Наро-Фоминск, гипер",
     },
-    "date": "07.11.2026",
-    "weight": "83.6 кг",
-    "submitted": "Подан 07.11.2026",
-    "edit_deadline": "Редактирование включительно до 20.11.2026"
+    date: "07.11.2026",
+    weight: "83.6 кг",
+    submitted: "Подан 07.11.2026",
+    edit_deadline: "Редактирование включительно до 20.11.2026"
   },
   {
     id: '2',
-    "type": "Выемка",
-    "status": "Доступно редактирование",
+    type: "Выемка",
+    status: "Доступно редактирование",
      address: {
       value: "1113",
       label: "МКАД 47-й км, стр. 1",
       description: "Лента №104 Москва, д. Говорово, гипе",
     },
-    "date": "07.11.2026",
-    "weight": "83.6 кг",
-    "submitted": "Подан 07.11.2026",
-    "edit_deadline": "Редактирование включительно до 21.11.2026"
+    date: "07.11.2026",
+    weight: "83.6 кг",
+    submitted: "Подан 07.11.2026",
+    edit_deadline: "Редактирование включительно до 21.11.2026"
   },
   {
     id: '3',
-    "type": "Выемка",
-    "status": "Только просмотр",
+    type: "Выемка",
+    status: "Только просмотр",
      address: {
       value: "14",
       label: "Ярославское ш., 54",
       description: "Лента №102 Москва, гипер",
     },
-    "date": "07.11.2026",
-    "weight": "183.6 кг",
-    "submitted": "Подан 07.11.2026",
-    "edit_deadline": null
+    date: "07.11.2026",
+    weight: "183.6 кг",
+    submitted: "Подан 07.11.2026",
+    edit_deadline: null
   },
   {
     id: '4',
@@ -259,6 +261,49 @@ export const mockReportsData: IReportsData[] = [
     edit_deadline: null,
   },
 ]
+
+export const mockWriteOffReportsData: IReportsData[] = [
+  {
+    id: '1',
+    type: "Списание",
+    status: "Доступно редактирование",
+    reasons: ["Просрочка", "Порча упаковки", "Немаркированный", "Скоропорт/быт"],
+    date: "07.11.2026",
+    weight: "83.6 кг",
+    submitted: "Подан 07.11.2026",
+    edit_deadline: "Редактирование включительно до 20.11.2026"
+  },
+  {
+    id: '2',
+    type: "Списание",
+    status: "Доступно редактирование",
+    reasons: ["Просрочка"],
+    date: "07.11.2026",
+    weight: "83.6 кг",
+    submitted: "Подан 07.11.2026",
+    edit_deadline: "Редактирование включительно до 21.11.2026"
+  },
+  {
+    id: '3',
+    type: "Списание",
+    status: "Только просмотр",
+    reasons: ["Порча упаковки", "Немаркированный"],
+    date: "07.11.2026",
+    weight: "183.6 кг",
+    submitted: "Подан 07.11.2026",
+    edit_deadline: null
+  },
+  {
+    id: '4',
+    type: 'Списание',
+    status: 'Только просмотр',
+    reasons: ["Скоропорт/быт"],
+    date: '09.10.2026',
+    weight: '183.6 кг',
+    submitted: 'Подам 09.10.2026', // оставил как было в вашем коде, хотя похоже на опечатку
+    edit_deadline: null,
+  },
+];
 
   export const mockStores = [
     {

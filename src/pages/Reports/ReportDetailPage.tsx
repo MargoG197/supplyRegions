@@ -28,7 +28,7 @@ type Errors = Partial<Record<FieldName, string>>;
 export const ReportDetailPage = () => {
   const { id } = useParams<{ id: string }>();
   const report = mockReportsData.find((r) => r.id == id);
-  const [address, setAddress] = useState(report?.address.value);
+  const [address, setAddress] = useState(report?.address?.value);
   const [date, setDate] = useState(report?.date);
   const [weight, setWeight] = useState(report?.weight);
   const [actFile, setActFile] = useState<File | null>(null);
@@ -83,7 +83,7 @@ export const ReportDetailPage = () => {
   const isDirty = useMemo(() => {
     if (!report) return false;
     const textDirty =
-      (address ?? "") !== (report.address.value ?? "") ||
+      (address ?? "") !== (report.address?.value ?? "") ||
       (date ?? "") !== (report.date ?? "") ||
       String(weight ?? "") !== String(report.weight ?? "");
     return textDirty || actFileDirty || photosDirty;
@@ -188,7 +188,7 @@ export const ReportDetailPage = () => {
           <InfoBox variant="info" onClose={() => {}}>
             Редактирование доступно до 20.11.2026 включительно
           </InfoBox>
-          <FormSelect
+          { report.address && <FormSelect
             disabled={!isEditind}
             label="Адрес магазина"
             placeholder="Выберите магазин"
@@ -203,7 +203,7 @@ export const ReportDetailPage = () => {
                 ? errors.address || currentErrors.address
                 : undefined
             }
-          />
+          />}
           <FormInput
             disabled={!isEditind}
             label="Дата"
@@ -271,8 +271,7 @@ export const ReportDetailPage = () => {
             icon="image"
             label={
               <>
-                Фото (до 3-х штук,{" "}
-                <span className="text-light-error-red">необязательно</span>)
+                Фото (до 3-х штук, необязательно)
               </>
             }
             buttonText="Прикрепить фото"
