@@ -191,6 +191,7 @@ export interface IReportsData {
   id: string;
   type: ObjectType;
   status: CardStatus;
+  sets?: string;
   address?: {
    value: string,
       label: string,
@@ -215,8 +216,8 @@ export const mockReportsData: IReportsData[] = [
     },
     date: "07.11.2026",
     weight: "83.6 кг",
-    submitted: "Подан 07.11.2026",
-    edit_deadline: "Редактирование включительно до 20.11.2026"
+    submitted: "07.11.2026",
+    edit_deadline: "20.11.2026"
   },
   {
     id: '2',
@@ -229,8 +230,8 @@ export const mockReportsData: IReportsData[] = [
     },
     date: "07.11.2026",
     weight: "83.6 кг",
-    submitted: "Подан 07.11.2026",
-    edit_deadline: "Редактирование включительно до 21.11.2026"
+    submitted: "07.11.2026",
+    edit_deadline: "21.11.2026"
   },
   {
     id: '3',
@@ -243,7 +244,7 @@ export const mockReportsData: IReportsData[] = [
     },
     date: "07.11.2026",
     weight: "183.6 кг",
-    submitted: "Подан 07.11.2026",
+    submitted: "07.11.2026",
     edit_deadline: null
   },
   {
@@ -257,7 +258,7 @@ export const mockReportsData: IReportsData[] = [
     },
     date: '09.10.2026',
     weight: '183.6 кг',
-    submitted: 'Подам 09.10.2026',
+    submitted: '09.10.2026',
     edit_deadline: null,
   },
 ]
@@ -270,8 +271,8 @@ export const mockWriteOffReportsData: IReportsData[] = [
     reasons: ["Просрочка", "Порча упаковки", "Немаркированный", "Скоропорт/быт"],
     date: "07.11.2026",
     weight: "83.6 кг",
-    submitted: "Подан 07.11.2026",
-    edit_deadline: "Редактирование включительно до 20.11.2026"
+    submitted: "07.11.2026",
+    edit_deadline: "20.11.2026"
   },
   {
     id: '2',
@@ -280,14 +281,14 @@ export const mockWriteOffReportsData: IReportsData[] = [
     reasons: ["Просрочка"],
     date: "07.11.2026",
     weight: "83.6 кг",
-    submitted: "Подан 07.11.2026",
-    edit_deadline: "Редактирование включительно до 21.11.2026"
+    submitted: "07.11.2026",
+    edit_deadline: "21.11.2026"
   },
   {
     id: '3',
     type: "Списание",
     status: "Только просмотр",
-    reasons: ["Порча упаковки", "Немаркированный"],
+    reasons: ["Просрочка", "Порча упаковки", "Немаркированный"],
     date: "07.11.2026",
     weight: "183.6 кг",
     submitted: "Подан 07.11.2026",
@@ -300,9 +301,52 @@ export const mockWriteOffReportsData: IReportsData[] = [
     reasons: ["Скоропорт/быт"],
     date: '09.10.2026',
     weight: '183.6 кг',
-    submitted: 'Подам 09.10.2026', // оставил как было в вашем коде, хотя похоже на опечатку
+    submitted: '09.10.2026', // оставил как было в вашем коде, хотя похоже на опечатку
     edit_deadline: null,
   },
+];
+
+export const mockDistrubutionsData: IReportsData[] = [
+  {
+    id: '1',
+    type: "Ведомость",
+    status: "Доступно редактирование",
+    date: "28.10.2026",
+    weight: "124.4 кг",
+    sets: "22",
+    submitted: "07.11.2026",
+    edit_deadline: "20.11.2026"
+  },
+  {
+    id: '2',
+    type: "Инфописьмо",
+    status: "Доступно редактирование",
+    date: "07.10.2026",
+    weight: "13.6 кг",
+    sets: "12",
+    submitted: "07.11.2026",
+    edit_deadline: "до 21.11.2026"
+  },
+  {
+    id: '3',
+    type: "Инфописьмо",
+    status: "Только просмотр",
+    date: "07.10.2026",
+    weight: "3.6 кг",
+    sets: "1",
+    submitted: "09.10.2026",
+    edit_deadline: null
+  },
+  {
+    id: '4',
+    type: "Ведомость",
+    status: "Только просмотр",
+    date: "09.10.2026",
+    weight: "18.6 кг",
+    sets: "7",
+    submitted: "09.10.2026",
+    edit_deadline: null
+  }
 ];
 
   export const mockStores = [
@@ -342,4 +386,6 @@ export const mockWriteOffReportsData: IReportsData[] = [
       label: "Николая Островского, 152",
       description: "Лента №106",
     },
-  ];
+];
+  
+

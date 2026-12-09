@@ -27,7 +27,7 @@ const variantStyles: Record<InfoBoxVariant, {
   },
   info: {
     bg: 'bg-light-blue-info-bg', 
-    defaultFont: 'light-blue-secondary-text',
+    defaultFont: 'light-blue-secondary-text', 
     iconColor: 'light-blue-secondary-text',
   }
 };

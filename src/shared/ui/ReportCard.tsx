@@ -13,7 +13,7 @@ export const ReportCard = ({ report }: { report: IReportsData }) => {
       case "Ведомость":
         return "Дата раздачи";
       case "Инфописьмо":
-        return "Дата инфописьма";
+        return "Дата раздачи";
       default:
         return "Дата выемки";
     }
@@ -38,13 +38,13 @@ export const ReportCard = ({ report }: { report: IReportsData }) => {
     setsCount?: number;
   };
 
-  const showSets = report.type === "Ведомость" && data.setsCount !== undefined;
+  const showSets = (report.type === "Ведомость" || report.type === "Инфописьмо") && data.sets !== undefined;
 
   return (
     <div
       role="button"
       onClick={handleNavigate}
-      className="flex shrink-0 flex-col gap-3 cursor-pointer items-start w-full h-fit px-3 pt-4 pb-3.5 bg-light-gray-1 rounded-xs font-caption-regular"
+      className="flex shrink-0 flex-col gap-3 cursor-pointer items-start w-full h-fit px-3 py-3.75 bg-light-gray-1 rounded-xs font-caption-regular"
     >
       <div className="flex justify-between w-full">
         <Chip label={report.type} bgColor="bg-light-gray-white" />
@@ -67,7 +67,7 @@ export const ReportCard = ({ report }: { report: IReportsData }) => {
       {report.type === "Списание" && data.reasons && data.reasons.length > 0 && (
         <div className="flex flex-col w-full gap-1.5">
           <p className="text-light-gray-5 text-left">Причина списания</p>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 mt-0.5">
             {data.reasons.map((reason: string, i: number) => (
               <Chip key={i} label={reason} bgColor="bg-light-gray-white" />
             ))}
@@ -84,24 +84,24 @@ export const ReportCard = ({ report }: { report: IReportsData }) => {
       )}
 
       {/* Блок Даты, Веса и Наборов */}
-      <div className="flex flex-col justify-between w-full">
+      <div className="flex flex-col justify-between w-full ">
         <div className="flex justify-between text-left text-light-gray-5">
           <p className="flex-1">{getDateLabel(report.type)}</p>
-          <p className="flex-1">Вес</p>
-          {showSets && <p className="flex-1">Наборы</p>}
+          <p className="flex-1 ml-1.5">Вес</p>
+          {showSets && <p className="flex-1 ml-1.75">Наборы</p>}
         </div>
         
         <div className="flex justify-between text-left">
-          <p className="flex-1">{report.date}</p>
-          <p className="flex-1">{report.weight}</p>
-          {showSets && <p className="flex-1">{data.setsCount} шт</p>}
+          <p className="flex-1 ">{report.date}</p>
+          <p className="flex-1 ml-1.5">{report.weight}</p>
+          {showSets && <p className="flex-1 ml-1.75">{data.sets} шт</p>}
         </div>
       </div>
 
       {/* Подвал */}
       <div className="flex flex-col items-start text-start">
-        <p className="text-light-gray-5">{report.submitted}</p>
-        <p className="mt-0.5">{report.edit_deadline}</p>
+        <p className="text-light-gray-5">Подан<span className="ml-0.5">{report.submitted}</span></p>
+        { report.edit_deadline && <p className="mt-0.5">{report.edit_deadline}</p>}
       </div>
     </div>
   );

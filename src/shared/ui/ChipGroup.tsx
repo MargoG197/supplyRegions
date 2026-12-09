@@ -12,7 +12,7 @@ interface ChipGroupProps {
   /** Выбранные значения (массив строк) */
   value: string[];
   /** Колбэк при изменении выбора */
-  onChange: (value: string[]) => void;
+  onChange?: (value: string[]) => void;
   /** Можно ли выбрать несколько (по умолчанию true) */
   multiple?: boolean;
   /** Заголовок над группой */
@@ -32,10 +32,10 @@ export const ChipGroup = ({
       const newValue = value.includes(optionValue)
         ? value.filter((v) => v !== optionValue)
         : [...value, optionValue];
-      onChange(newValue);
+      onChange?.(newValue);
     } else {
       // Если одиночный выбор: заменяем значение
-      onChange([optionValue]);
+      onChange?.([optionValue]);
     }
   };
 
@@ -59,27 +59,6 @@ export const ChipGroup = ({
               selected={isSelected}
               onClick={() => handleToggle(option.value)}
             />
-            // <button
-            //   key={option.value}
-            //   type="button"
-            //   onClick={() => handleToggle(option.value)}
-            //   className={classNames(
-            //     'flex items-center gap-1.25 px-3 h-6 rounded-full transition-colors font-label-regular',
-            //     isSelected
-            //       ? 'bg-light-brand-green text-white'
-            //       : 'bg-light-gray-1 dark:bg-light-gray-6 text-light-gray-black dark:text-light-gray-white hover:bg-light-gray-2 dark:hover:bg-light-gray-5' // Неактивный стиль
-            //   )}
-            // >
-            //   {option.icon && (
-            //     <span className={classNames(
-            //       'shrink-0',
-            //       isSelected ? 'text-white' : 'text-light-gray-5 dark:text-light-gray-4'
-            //     )}>
-            //       {option.icon}
-            //     </span>
-            //   )}
-            //   <span>{option.label}</span>
-            // </button>
           );
         })}
       </div>

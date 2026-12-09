@@ -22,6 +22,9 @@ import { ReportDetailPage } from "./pages/Reports/ReportDetailPage";
 import { WriteOffReports } from "./pages/Reports/WriteOffReports";
 import { WithdrawalReports } from "./pages/Reports/WithdrawalReports";
 import { DistrubutionReports } from "./pages/Reports/DistrubutionReports";
+import { WritesOffDetailPage } from "./pages/Reports/WritesOffDetailPage";
+import { DistributionsDetailPage } from "./pages/Reports/DistributionsDetailPage";
+import { InfiLettersDetailPage } from "./pages/Reports/InfiLettersDetailPage";
 
 export const router = createBrowserRouter([
   {
@@ -78,13 +81,13 @@ export const router = createBrowserRouter([
           { path: "info-letter-report", element: <InfoLetterReport /> },
 
           // Страницы деталей (сохранены)
-          { path: "withdrawal/:id", element: <ReportDetailPage /> },
-          { path: "write-off/:id", element: <ReportDetailPage /> },
-          { path: "distribution/:id", element: <ReportDetailPage /> },
-          { path: "info-letter/:id", element: <ReportDetailPage /> },
+         
         ]
       },
-      
+          { path: "withdrawal/:id", element: <ReportDetailPage /> },
+          { path: "write-off/:id", element: <WritesOffDetailPage /> },
+          { path: "distribution/:id", element: <DistributionsDetailPage /> },
+          { path: "info-letter/:id", element: <InfiLettersDetailPage /> },
       // --- БЛОК ЗАЯВОК ---
       { 
         path: PATHS.REQUESTS, 

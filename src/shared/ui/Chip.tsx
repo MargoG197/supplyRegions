@@ -13,13 +13,13 @@ export interface ChipProps {
   disabled?: boolean;
   className?: string;
   selectedBackground?: string
-  bgColor?: "bg-light-gray-1" | "bg-none" | "bg-light-gray-white" | "bg-light-brand-green"
-  labelColor?: "text-light-gray-white" |"text-light-gray-black"
+  bgColor?: "bg-light-gray-1" | "bg-none" | "bg-light-gray-white" | "bg-light-brand-green" | "bg-light-gray-3"
+  labelColor?: "text-light-gray-white" | "text-light-gray-black"
 }
 
 export const Chip = ({
   label,
-  labelColor = "text-light-gray-black",
+  labelColor,
   icon,
   actionIcon,
   onClick,

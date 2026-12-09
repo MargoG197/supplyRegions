@@ -175,7 +175,7 @@ export const ReportDetailPage = () => {
             label={report.status}
             bgColor={
               report.status == "Только просмотр"
-                ? "bg-light-gray-white"
+                ? "bg-light-gray-1"
                 : "bg-light-brand-green"
             }
             labelColor={

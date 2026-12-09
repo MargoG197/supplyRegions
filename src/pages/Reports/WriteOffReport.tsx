@@ -66,18 +66,6 @@ export const WriteOffReport = () => {
               step="0.1"
             />
             <WriteOff />
-            {/* <FormFileUpload
-            label="Акт (скан, 1 файл)"
-            buttonText="Прикрепить акт"
-            mode="document"
-            onFilesSelect={(files) => setActFile(files[0] || null)}
-          /> */}
-            {/* {actFile && (
-            <AttachedFile
-              fileName={actFile?.name}
-              onRemove={() => setActFile(null)}
-            />
-          )} */}
             {/* Фото (картинки, включая HEIC с iPhone) */}
             <FormFileUpload
               label={<>Фото (до 3-х штук, необязательно) </>}

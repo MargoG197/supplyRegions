@@ -32,10 +32,10 @@ export const PATHS = {
     DISTRIBUTION_REPORT: "/reports/distribution-report",
     INFO_LETTER_REPORT: "/reports/info-letter-report",
     // Детали карточек
-    WITHDRAWAL_DETAIL: (id: string | number) => `/reports/withdrawal/${id}`,
-    WRITE_OFF_DETAIL: (id: string | number) => `/reports/write-off/${id}`,
-    INFO_LETTER_DETAIL: (id: string | number) => `/reports/info-letter/${id}`,
-    DISTRIBUTION_DETAIL: (id: string | number) => `/reports/distribution/${id}`,
+    WITHDRAWAL_DETAIL: (id: string | number) => `/withdrawal/${id}`,
+    WRITE_OFF_DETAIL: (id: string | number) => `/write-off/${id}`,
+    INFO_LETTER_DETAIL: (id: string | number) => `/info-letter/${id}`,
+    DISTRIBUTION_DETAIL: (id: string | number) => `/distribution/${id}`,
   },
 
   // Заявки
