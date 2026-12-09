@@ -9,6 +9,7 @@ export const Distribution = () => {
       <TabPageLayout title="Подать отчет о раздаче">
         <Card paddingBottom="l" paddingTop="l">
           <div className="flex gap-4">
+            lll
             <DistributionReportWidget />
             <InfoLetterReportWidget />
           </div>
