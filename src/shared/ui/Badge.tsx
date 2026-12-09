@@ -34,7 +34,7 @@ const variantClasses: Record<BadgeVariant, string> = {
 
 
 const sizeClasses = {
-  s: ' px-3 py-1 font-label-regular',
+  s: 'px-3 h-6 font-label-regular',
   // m: 'h-6 px-3 font-label-regular',
 };
 

@@ -109,8 +109,11 @@ export const FormSelect = ({
           />
         </div>
         {isOpen && (
-          <div className="z-10 absolute w-full bg-light-gray-white dark:bg-light-gray-7-logo border border-light-gray-2 dark:border-light-gray-6 rounded-xs shadow-lg max-h-69.75 overflow-y-auto">
-            {options.map((opt) => (
+          // <div className="z-10 absolute w-full bg-light-gray-white dark:bg-light-gray-7-logo border border-light-gray-2 dark:border-light-gray-6 rounded-xs shadow-lg max-h-69.75 overflow-y-auto">
+          <div className="z-10 absolute w-full bg-light-gray-white border dark:bg-light-gray-7-logo border-light-gray-2 dark:border-light-gray-6 rounded-xs shadow-lg max-h-69.75 pr-1">
+          <div className="form-select-dropdown w-full max-h-69.75 overflow-y-auto ">  
+          {
+            options.map((opt) => (
               <button
                 key={opt.value}
                 type="button"
@@ -143,6 +146,7 @@ export const FormSelect = ({
                 )}
               </button>
             ))}
+          </div>
           </div>
         )}
       </div>

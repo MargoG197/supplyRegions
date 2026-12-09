@@ -13,9 +13,12 @@ import { ru } from "date-fns/locale";
 import Arrow_left from "~assets/icons/chevron.left.svg?react";
 
 export type DateRangeValue = { from?: Date; to?: Date };
+
 interface FormDateRangeProps {
   label?: string;
   hint?: string;
+  /** Текст ошибки. Если передан — инпут и иконка красные, вместо hint показывается error */
+  error?: string;
   value: { from?: Date; to?: Date };
   onChange: (range: DateRangeValue) => void;
   className?: string;
@@ -24,6 +27,7 @@ interface FormDateRangeProps {
 export const FormDateRange = ({
   label = "Даты",
   hint,
+  error,
   value,
   onChange,
   className,
@@ -31,37 +35,30 @@ export const FormDateRange = ({
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Форматируем даты в строку для отображения
+  const hasError = Boolean(error);
+
   const displayValue =
     value.from || value.to
       ? `${value.from ? format(value.from, "dd.MM.yyyy") : "ДД.ММ.ГГГГ"} — ${value.to ? format(value.to, "dd.MM.yyyy") : "ДД.ММ.ГГГГ"}`
       : "";
 
-  // Закрытие по клику вне
   useEffect(() => {
-    if (!isOpen) return; // Слушаем только когда открыто
+    if (!isOpen) return;
 
     const handleClickOutside = (e: MouseEvent) => {
-      // 1. Проверяем, что клик не внутри нашего инпута
       if (containerRef.current?.contains(e.target as Node)) {
         return;
       }
-
-      // 2. Проверяем, что клик не внутри портала модалки
-      // (предполагаем, что у тебя портал имеет id="modal-portal")
       const modalPortal = document.getElementById("modal-portal");
       if (modalPortal && modalPortal.contains(e.target as Node)) {
         return;
       }
-
-      // Если клик был вне инпута и вне модалки — закрываем
       setIsOpen(false);
     };
 
-    // Используем mousedown, чтобы срабатывало до onClick
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [isOpen]); // Добавили isOpen в зависимости
+  }, [isOpen]);
 
   return (
     <div
@@ -70,7 +67,7 @@ export const FormDateRange = ({
     >
       {label && <label className={inputLabelClasses}>{label}</label>}
 
-      <div className="relative w-full">
+      <div className="relative w-full rounded-xs">
         <input
           type="text"
           readOnly
@@ -79,20 +76,33 @@ export const FormDateRange = ({
             e.stopPropagation();
             setIsOpen(true);
           }}
-          placeholder="ДД.ММ.ГГГГ - ДД.ММ.ГГГГ"
+          placeholder="ДД.ММ.ГГГГ — ДД.ММ.ГГГГ"
+          aria-invalid={hasError}
           className={classNames(
             inputBaseClasses,
             "pr-10 cursor-pointer",
+            hasError && "border border-light-error-red",
             className,
           )}
         />
 
         <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center justify-center pointer-events-none">
-          <CalendarIcon className="w-5 h-5 text-light-gray-4" />
+          <CalendarIcon
+            className={classNames(
+              "w-6 h-6",
+              hasError ? "text-light-error-red" : "text-light-gray-5",
+            )}
+          />
         </div>
       </div>
 
-      {hint && <span className={inputHintClasses}>{hint}</span>}
+      {hasError ? (
+        <span className="font-caption-regular text-light-error-red">
+          {error}
+        </span>
+      ) : (
+        hint && <span className={inputHintClasses}>{hint}</span>
+      )}
 
       <Modal
         isOpen={isOpen}
@@ -126,7 +136,7 @@ export const FormDateRange = ({
                   disabled={disabled}
                   className="absolute left-6 top-2 z-10 flex items-center justify-center bg-transparent hover:opacity-70 transition-opacity disabled:opacity-30 cursor-pointer"
                 >
-                  <Arrow_left className="w-10 h-10" /> {/* Твой размер */}
+                  <Arrow_left className="w-10 h-10" />
                 </button>
               ),
               NextMonthButton: ({ onClick, disabled }) => (
@@ -149,7 +159,7 @@ export const FormDateRange = ({
                 return `${capitalizedMonth}, ${year}`;
               },
               formatWeekdayName: (date) => {
-                      const weekday = format(date, "EEEEEE", { locale: ru });
+                const weekday = format(date, "EEEEEE", { locale: ru });
 
                 const capitalized =
                   weekday.charAt(0).toUpperCase() + weekday.slice(1);
@@ -170,23 +180,19 @@ export const FormDateRange = ({
               root: "relative w-full max-w-125",
               months: "flex flex-col w-full px-7.75 pb-2",
 
-              // Хедер (Месяц, Год + Стрелки)
               month_caption:
                 "relative flex items-center justify-center h-10 mb-2 w-full h-[57px]",
               caption_label:
                 "font-bodytext-m text-light-gray-4 dark:text-light-gray-white text-center",
 
-              // Таблица дней (используем grid для равномерного распределения)
               month_grid: "w-full border-collapse",
               weekdays: "pb-1.75 grid grid-cols-7 gap-[10px] w-full",
               weekday:
                 "font-label-regular text-center pb-2 flex items-center justify-center",
               week: "h-[40px] grid grid-cols-7 gap-[10px] w-full mt-1",
 
-              // Ячейки дней (делаем их квадратными)
               day: "text-center font-bodytext-m p-0 relative focus-within:relative focus-within: h-[33px] w-[32px]",
 
-              // Кнопка внутри ячейки (круглая, но без фона для обычных дней)
               day_button:
                 "h-[33px] w-[32px] p-0 font-bodytext-m rounded-full flex items-center justify-center transition-colors hover:bg-light-gray-2 dark:hover:bg-light-gray-6",
 

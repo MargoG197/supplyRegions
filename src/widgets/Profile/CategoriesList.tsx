@@ -31,13 +31,13 @@ export const CategoriesList = () => {
         <p className="text-light-gray-4 font-caption-regular mb-3.25">
           Кому помогает ваша организация
         </p>
-        <div className="flex flex-col gap-2 mb-1.5">
+        <div className="flex flex-col items-start gap-2 mb-1.5">
           <Chip label="Многодетные семьи" />
           <Chip label="Родители-одиночки" />
           <Chip label="Семьи с детьми-инвалидами" />
 
           {/* <p className="text-light-gray-black  dark:text-light-gray-white font-label-regular"> */}
-            <Chip label="+9 категорий" bgColor="bg-none" />
+            <Chip label="+12 категорий" bgColor="bg-none" />
           {/* </p> */}
         </div>
         <div className="mb-2 w-full flex justify-center">

@@ -36,17 +36,18 @@ export const formatDateInput = (value: string) => {
 // --- ВЕС ---
 export const formatWeightInput = (value: string) => {
   // Заменяем запятую на точку
-  let formatted = value.replace(/,/g, '.');
+  let formatted = value.replace(/,/g, ".");
   // Удаляем все, кроме цифр и точки
-  formatted = formatted.replace(/[^\d.]/g, '');
+  formatted = formatted.replace(/[^\d.]/g, "");
   // Оставляем только одну точку
-  const parts = formatted.split('.');
+  const parts = formatted.split(".");
   if (parts.length > 2) {
-    formatted = parts[0] + '.' + parts.slice(1).join('');
+    formatted = parts[0] + "." + parts.slice(1).join("");
   }
-  // Ограничиваем 2 знаками после точки
-  if (parts.length === 2 && parts[1] && parts[1].length > 2) {
-    formatted = parts[0] + '.' + parts[1].slice(0, 2);
+  // Ограничиваем 1 знаком после точки
+  const [intPart, fracPart] = formatted.split(".");
+  if (fracPart !== undefined && fracPart.length > 1) {
+    formatted = intPart + "." + fracPart.slice(0, 1);
   }
   return formatted;
 };

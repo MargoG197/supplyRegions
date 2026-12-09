@@ -33,7 +33,7 @@ export const Chip = ({
   const isInteractive = Boolean(onClick);
 
   const baseClasses = classNames(
-    'shrink-0 inline-flex items-center gap-1.25 px-3 h-6 rounded-full transition-colors font-label-regular ',
+    'shrink-0 inline-flex items-center gap-1.25 px-3 h-7 rounded-full transition-colors font-label-regular ',
     selected
       ? ' text-light-gray-white ' + selectedBackground
       : ' dark:bg-light-gray-6 text-light-gray-black dark:text-light-gray-white ' + bgColor,

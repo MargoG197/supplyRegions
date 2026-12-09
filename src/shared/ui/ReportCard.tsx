@@ -86,7 +86,7 @@ export const ReportCard = ({ report }: { report: IReportsData }) => {
       {/* Блок Даты, Веса и Наборов */}
       <div className="flex flex-col justify-between w-full ">
         <div className="flex justify-between text-left text-light-gray-5">
-          <p className="flex-1">{getDateLabel(report.type)}</p>
+          {report.type && <p className="flex-1">{getDateLabel(report.type)}</p>}
           <p className="flex-1 ml-1.5">Вес</p>
           {showSets && <p className="flex-1 ml-1.75">Наборы</p>}
         </div>
@@ -101,7 +101,7 @@ export const ReportCard = ({ report }: { report: IReportsData }) => {
       {/* Подвал */}
       <div className="flex flex-col items-start text-start">
         <p className="text-light-gray-5">Подан<span className="ml-0.5">{report.submitted}</span></p>
-        { report.edit_deadline && <p className="mt-0.5">{report.edit_deadline}</p>}
+        { report.edit_deadline && <p className="mt-0.5">Редактирование включительно до {report.edit_deadline}</p>}
       </div>
     </div>
   );

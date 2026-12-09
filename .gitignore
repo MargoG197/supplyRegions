@@ -31,3 +31,4 @@ dist-ssr
 
 # Vite PWA Dev output
 dev-dist/
+dev-dist/sw.js

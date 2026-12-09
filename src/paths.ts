@@ -26,11 +26,11 @@ export const PATHS = {
     DISTRIBUTIONS: "/reports/distributions",
 
     // Старые пути (если они ведут на отдельные страницы)
-    WITHDRAWAL: "/reports/withdrawal",
-    WRITE_OFF: "/reports/write-off",
-    DISTRIBUTION: "/reports/distribution",
-    DISTRIBUTION_REPORT: "/reports/distribution-report",
-    INFO_LETTER_REPORT: "/reports/info-letter-report",
+    WITHDRAWAL: "/withdrawal",
+    WRITE_OFF: "/write-off",
+    DISTRIBUTION: "/distribution",
+    DISTRIBUTION_REPORT: "/distribution-report",
+    INFO_LETTER_REPORT: "/info-letter-report",
     // Детали карточек
     WITHDRAWAL_DETAIL: (id: string | number) => `/withdrawal/${id}`,
     WRITE_OFF_DETAIL: (id: string | number) => `/write-off/${id}`,

@@ -22,7 +22,7 @@ export const SubHeader = ({ title, onClose, showOnBack = true }: SubHeaderProps)
           независимо от ширины стрелки слева. 
           pointer-events-none нужен, чтобы можно было кликать сквозь текст. */}
       <div className="absolute inset-x-0 flex items-center justify-center pointer-events-none font-bodytext-regular text-light-gray-black dark:text-light-gray-1">
-        <h2 className='max-w-[60%] line-clamp-2 text-center'>{title}</h2>
+        <h2 className='max-w-[70%] line-clamp-2 text-center'>{title}</h2>
       </div>
     </div>
   );

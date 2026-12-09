@@ -189,8 +189,8 @@ export type ObjectType = 'Выемка' | 'Списание' | 'Инфопись
 
 export interface IReportsData {
   id: string;
-  type: ObjectType;
-  status: CardStatus;
+  type?: ObjectType;
+  status?: CardStatus;
   sets?: string;
   address?: {
    value: string,
@@ -209,7 +209,7 @@ export const mockReportsData: IReportsData[] = [
     id: '1',
     type: "Выемка",
     status: "Доступно редактирование",
-   address: {
+    address: {
       value: "1111",
       label: "пл. Свободы, д. 2, кор. ч. 1, ТЦ Воскресенский Пассаж",
       description: "Лента №103 МО, Наро-Фоминск, гипер",
@@ -270,7 +270,7 @@ export const mockWriteOffReportsData: IReportsData[] = [
     status: "Доступно редактирование",
     reasons: ["Просрочка", "Порча упаковки", "Немаркированный", "Скоропорт/быт"],
     date: "07.11.2026",
-    weight: "83.6 кг",
+    weight: "83.6",
     submitted: "07.11.2026",
     edit_deadline: "20.11.2026"
   },
@@ -280,7 +280,7 @@ export const mockWriteOffReportsData: IReportsData[] = [
     status: "Доступно редактирование",
     reasons: ["Просрочка"],
     date: "07.11.2026",
-    weight: "83.6 кг",
+    weight: "83.6",
     submitted: "07.11.2026",
     edit_deadline: "21.11.2026"
   },
@@ -290,8 +290,8 @@ export const mockWriteOffReportsData: IReportsData[] = [
     status: "Только просмотр",
     reasons: ["Просрочка", "Порча упаковки", "Немаркированный"],
     date: "07.11.2026",
-    weight: "183.6 кг",
-    submitted: "Подан 07.11.2026",
+    weight: "183.6",
+    submitted: "07.11.2026",
     edit_deadline: null
   },
   {
@@ -300,7 +300,7 @@ export const mockWriteOffReportsData: IReportsData[] = [
     status: 'Только просмотр',
     reasons: ["Скоропорт/быт"],
     date: '09.10.2026',
-    weight: '183.6 кг',
+    weight: '183.6',
     submitted: '09.10.2026', // оставил как было в вашем коде, хотя похоже на опечатку
     edit_deadline: null,
   },

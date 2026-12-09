@@ -27,7 +27,8 @@ const getKind = (src: string, type?: string): "image" | "pdf" | "other" => {
   if (t.startsWith("image/")) return "image";
   if (t === "application/pdf") return "pdf";
   const ext = src.split(".").pop()?.toLowerCase() || "";
-  if (["jpg", "jpeg", "png", "webp", "gif", "heic", "heif"].includes(ext)) return "image";
+  if (["jpg", "jpeg", "png", "webp", "gif", "heic", "heif"].includes(ext))
+    return "image";
   if (ext === "pdf") return "pdf";
   return "other";
 };
@@ -53,17 +54,18 @@ export const PreviewModal = ({
   const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
-  const timer = setTimeout(() => {
-    setImgError(false);
-  }, 0);
-  return () => clearTimeout(timer);
-}, [index]);
+    const timer = setTimeout(() => {
+      setImgError(false);
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [index]);
 
   useEffect(() => {
     if (!isOpen) return;
     const handler = (e: KeyboardEvent) => {
       if (e.key === "ArrowLeft" && index > 0) onIndexChange(index - 1);
-      if (e.key === "ArrowRight" && index < items.length - 1) onIndexChange(index + 1);
+      if (e.key === "ArrowRight" && index < items.length - 1)
+        onIndexChange(index + 1);
       if (e.key === "Escape") onOpenChange(false);
     };
     window.addEventListener("keydown", handler);
@@ -76,25 +78,23 @@ export const PreviewModal = ({
   const goPrev = () => canPrev && onIndexChange(index - 1);
   const goNext = () => canNext && onIndexChange(index + 1);
 
-  // Ширина одного слайда (85% от ширины экрана)
-  // 85vw оставляет по 7.5vw
-  const SLIDE_WIDTH_VW = 90; 
-  
-  // Сдвиг ленты: каждый шаг сдвигает на ширину слайда. 
-  // Центрирование: (100 - 85) / 2 = 7.5vw отступ слева
-  const translateX = -(index * SLIDE_WIDTH_VW) + (100 - SLIDE_WIDTH_VW) / 2;
+  // Ширина одного слайда и зазор между слайдами (в vw)
+  const SLIDE_WIDTH_VW = 90;
+  const SLIDE_GAP_VW = 2; // ~0.5rem при 400px ширины экрана; подгони под дизайн
+
+  // Сдвиг ленты: каждый шаг = ширина слайда + зазор, плюс центрирование
+  const translateX =
+    -(index * (SLIDE_WIDTH_VW + SLIDE_GAP_VW)) + (100 - SLIDE_WIDTH_VW) / 2;
 
   return (
     <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
       <BaseView title={title} onOpenChange={onOpenChange} showOnBack={true}>
         <div className="flex flex-col w-full h-full bg-light-gray-white rounded-m overflow-hidden py-5">
-          
           <div className="relative w-full overflow-hidden flex items-center bg-light-gray-white">
-            
             {/* Лента со слайдами */}
-            <div 
+            <div
               className="flex h-full transition-transform duration-300 space-x-2 ease-out"
-              style={{ 
+              style={{
                 transform: `translateX(${translateX}vw)`,
               }}
             >
@@ -104,21 +104,28 @@ export const PreviewModal = ({
                 const isCurrent = i === index;
 
                 return (
-                  <div 
+                  <div
                     key={`${item.src}-${i}`}
                     className="relative flex-1 w-full h-[67.5vh] shrink-0 flex items-center bg-light-gray-1 rounded-xs justify-center"
-                    style={{ width: `${SLIDE_WIDTH_VW}vw` }}
+                    style={{
+                      width: `${SLIDE_WIDTH_VW}vw`,
+                      marginRight: `${SLIDE_GAP_VW}vw`,
+                    }}
                   >
-                    <div className={classNames(
-                      "w-full h-full flex items-center justify-center",
-                      isCurrent ? "opacity-100" : "opacity-40"
-                    )}>
+                    <div
+                      className={classNames(
+                        "w-full h-full flex items-center justify-center",
+                        isCurrent ? "opacity-100" : "opacity-40",
+                      )}
+                    >
                       {isImage && !imgError && (
                         <img
                           src={item.src}
                           alt={item.name || ""}
                           className="max-w-full max-h-full object-contain rounded-m"
-                          onError={isCurrent ? () => setImgError(true) : undefined}
+                          onError={
+                            isCurrent ? () => setImgError(true) : undefined
+                          }
                         />
                       )}
                       {isImage && isCurrent && imgError && (
@@ -148,7 +155,7 @@ export const PreviewModal = ({
                   type="button"
                   onClick={goPrev}
                   disabled={!canPrev}
-                  className="absolute left-6 top-1/2 -translate-y-1/2 flex items-center justify-center rounded-full bg-light-gray-white/80 hover:bg-light-gray-white backdrop-blur-sm disabled:opacity-0 z-20 shadow-sm"
+                  className="absolute left-6 top-1/2 -translate-y-1/2 flex items-center justify-center rounded-full bg-light-gray-white/80 hover:bg-light-gray-white backdrop-blur-sm disabled:opacity-0 z-20 shadow-[0_2px_8px_rgba(0,0,0,0.25)]"
                   aria-label="Предыдущий файл"
                 >
                   <ChevronLeftIcon className="w-10 h-10 text-light-gray-7-logo" />
@@ -157,7 +164,7 @@ export const PreviewModal = ({
                   type="button"
                   onClick={goNext}
                   disabled={!canNext}
-                  className="absolute right-9 top-1/2 -translate-y-1/2 flex items-center justify-center rounded-full bg-light-gray-white/80 hover:bg-light-gray-white backdrop-blur-sm disabled:opacity-0 z-20 shadow-sm"
+                  className="absolute right-9 top-1/2 -translate-y-1/2 flex items-center justify-center rounded-full bg-light-gray-white/80 hover:bg-light-gray-white backdrop-blur-sm disabled:opacity-0 z-20 shadow-[0_2px_8px_rgba(0,0,0,0.25)]"
                   aria-label="Следующий файл"
                 >
                   <ChevronLeftIcon className="w-10 h-10 text-light-gray-7-logo rotate-180" />
@@ -173,7 +180,7 @@ export const PreviewModal = ({
                 {current.name || "Файл"}
               </p>
               <div className="flex items-center gap-2 text-light-gray-5 dark:text-light-gray-4 font-caption-regular">
-                { <span>3.4 МБ</span>}
+                {<span>3.4 МБ</span>}
                 {<span>7 окт., 14:22</span>}
               </div>
             </div>
@@ -192,7 +199,7 @@ export const PreviewModal = ({
                         "relative w-15.5 h-15.5 shrink-0 rounded-xs overflow-hidden border-2 transition-colors",
                         i === index
                           ? "border-light-brand-green"
-                          : "border-transparent opacity-60 hover:opacity-100"
+                          : "border-transparent opacity-60 hover:opacity-100",
                       )}
                     >
                       <img

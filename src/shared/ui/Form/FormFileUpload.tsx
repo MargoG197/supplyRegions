@@ -73,7 +73,7 @@ export const FormFileUpload = ({
 
   return (
     <div className={classNames("flex flex-col gap-1.5 items-start", className) }>
-      <label className="font-caption-regular font-medium text-light-gray-black dark:text-light-gray-1">
+      <label className="font-caption-regular text-light-gray-black dark:text-light-gray-1">
         {label}
       </label>
 

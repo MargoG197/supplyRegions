@@ -66,7 +66,7 @@ export const RequestStatusBaseCard = memo(({
           {card.num}
         </span>
         <span className="font-caption-regular font-medium text-light-gray-5 dark:text-light-gray-4">
-          {card.date}
+          {card.status !== "resolved" && 'с'} {card.date}
         </span>
       </div>
     </div>
