@@ -108,8 +108,8 @@ export const WithdrawalDetailPage = () => {
       >
         <div
           className={classNames(
-            "flex flex-col items-start text-start justify-start gap-4 py-5 px-4 overflow-auto rounded-m bg-light-gray-white",
-            isEditing ? "h-[82%]" : "h-[88%]",
+            "flex flex-col items-start h-screen text-start justify-start gap-4 py-5 px-4 overflow-auto rounded-m bg-light-gray-white",
+            isDirty ? "mb-32.5" : "mb-20.75",
           )}
         >
           <WithdrawalReportForm

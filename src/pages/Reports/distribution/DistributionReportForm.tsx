@@ -10,13 +10,13 @@ import { FormFileUpload } from "@/shared/ui/Form/FormFileUpload";
 import { AttachedFile } from "@/shared/ui/Form/AttachedFile";
 import { AttachedPhoto } from "@/shared/ui/Form/AttachedPhoto";
 import { YellowInfoBox, InfoBox } from "@/shared/ui/InfoBox";
-import { Chip } from "@/shared/ui/Chip";
 import { StockInfo } from "@/shared/ui/StockInfo";
 import { DariEduRequestsWidget } from "@/widgets/Requests/DariEduRequestsWidget";
 import { formatDateInput } from "@/lib/formatDate";
 import { mergePhotos } from "@/shared/utils/helperFunctions";
 import { IReportsData, RequestItem } from "@/shared/types/constants";
 import paper from "@/assets/paper.jpg";
+import { Badge } from "@/shared/ui/Badge";
 
 export interface DistributionReportFormValues
   extends Omit<IReportsData, "id"> {
@@ -193,14 +193,14 @@ export const DistributionReportForm = forwardRef<
         {showChips && (
           <div className="w-full flex justify-between">
             {values.type && (
-              <Chip
+              <Badge
                 label={values.type}
                 bgColor="bg-light-gray-1"
                 labelColor="text-light-gray-black"
               />
             )}
             {values.status && (
-              <Chip
+              <Badge
                 label={values.status}
                 bgColor={
                   values.status === "Только просмотр"

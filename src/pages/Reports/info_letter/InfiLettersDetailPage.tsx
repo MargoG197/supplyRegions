@@ -475,7 +475,7 @@ export const InfiLettersDetailPage = () => {
         <div
           className={classNames(
             "flex flex-col items-start text-start justify-start overflow-auto rounded-m",
-            isEditing && isDirty ? "h-[82.5%]" : "h-[88%]",
+            isDirty ? "mb-32.5" : "mb-20.75",
           )}
         >
           <InfoLetterReportForm

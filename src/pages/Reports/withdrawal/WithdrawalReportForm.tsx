@@ -11,12 +11,12 @@ import { FormFileUpload } from "@/shared/ui/Form/FormFileUpload";
 import { AttachedFile } from "@/shared/ui/Form/AttachedFile";
 import { AttachedPhoto } from "@/shared/ui/Form/AttachedPhoto";
 import { InfoBox } from "@/shared/ui/InfoBox";
-import { Chip } from "@/shared/ui/Chip";
 import { formatDateInput } from "@/lib/formatDate";
 import { mergePhotos } from "@/shared/utils/helperFunctions";
 import { mockStores, IReportsData } from "@/shared/types/constants";
 import { PreviewItem } from "@/shared/ui/PreviewModal";
 import paper from "@/assets/paper.jpg";
+import { Badge } from "@/shared/ui/Badge";
 
 export interface WithdrawalReportFormValues {
   id?: string;
@@ -179,7 +179,7 @@ export const WithdrawalReportForm = forwardRef<
     <div className="flex flex-col gap-4 w-full">
       
       {showChips && values.status && (
-           <div><Chip
+           <div><Badge
               label={values.status}
               bgColor={
                 values.status === "Только просмотр"

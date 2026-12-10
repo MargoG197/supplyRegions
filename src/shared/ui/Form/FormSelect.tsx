@@ -66,7 +66,7 @@ export const FormSelect = ({
       <label
         className={classNames(
           "font-caption-regular text-light-gray-black dark:text-light-gray-1",
-          disabled && "opacity-50",
+          disabled && "text-light-gray-4",
         )}
       >
         {label}
@@ -86,11 +86,11 @@ export const FormSelect = ({
         >
           {selectedOption ? (
             <>
-              <span className="font-bodytext-regular min-h-6 truncate block w-full min-w-0 max-w-[93%]">
+              <span className={classNames("font-bodytext-regular min-h-6 truncate block w-full min-w-0 max-w-[93%]", disabled && "text-light-gray-4")}>
                 {selectedOption.label}
               </span>
               {selectedOption.description && (
-                <span className="font-label-regular text-light-gray-5 dark:text-light-gray-4 mt-0.5 leading-tight">
+                <span className={classNames("font-label-regular text-light-gray-5 dark:text-light-gray-4 mt-0.5 leading-tight", disabled && "text-light-gray-4")}>
                   {selectedOption.description}
                 </span>
               )}
@@ -109,7 +109,6 @@ export const FormSelect = ({
           />
         </div>
         {isOpen && (
-          // <div className="z-10 absolute w-full bg-light-gray-white dark:bg-light-gray-7-logo border border-light-gray-2 dark:border-light-gray-6 rounded-xs shadow-lg max-h-69.75 overflow-y-auto">
           <div className="z-10 absolute w-full bg-light-gray-white border dark:bg-light-gray-7-logo border-light-gray-2 dark:border-light-gray-6 rounded-xs shadow-lg max-h-69.75 pr-1">
           <div className="form-select-dropdown w-full max-h-69.75 overflow-y-auto ">  
           {

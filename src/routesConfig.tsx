@@ -25,11 +25,14 @@ import { DistrubutionReports } from "./pages/Reports/distribution/DistrubutionRe
 import { WritesOffDetailPage } from "./pages/Reports/write_off/WritesOffDetailPage";
 import { DistributionsDetailPage } from "./pages/Reports/distribution/DistributionsDetailPage";
 import { InfiLettersDetailPage } from "./pages/Reports/info_letter/InfiLettersDetailPage";
+import { NotFoundPage } from "./shared/ui/NotFoundPage";
+import { RouteError } from "./shared/ui/RouteError";
 
 export const router = createBrowserRouter([
   {
     path: PATHS.ROOT,
     element: <App />,
+    errorElement: <RouteError />,
     children: [
       // {
       //   index: true,
@@ -104,8 +107,8 @@ export const router = createBrowserRouter([
   },
 
   // Fallback (если пользователь ввел неверный URL)
-  {
-    path: PATHS.NOT_FOUND, // "*"
-    element: <Navigate to={PATHS.CURATOR.MAIN} replace />,
-  },
+  { 
+        path: "*", 
+        element: <NotFoundPage /> 
+      },
 ]);

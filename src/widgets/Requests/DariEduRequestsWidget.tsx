@@ -96,7 +96,7 @@ export const DariEduRequestsWidget = ({
           Укажите заявки, полученные от ДариЕду
         </label>
         {checkedRequests.length > 0 &&
-          checkedRequests.map((r) => <RequestStatusBaseCard card={r} />)}
+          checkedRequests.map((r) => <RequestStatusBaseCard card={r} key={r.id+'card'} />)}
         <button
           onClick={handleGoToRequests}
           disabled={disabled}
@@ -105,7 +105,7 @@ export const DariEduRequestsWidget = ({
           {hasChecked ? "Изменить заявки" : "Выбрать заявки"}
           <Arrow_left
             role="button"
-            className="dark:fill-light-gray-2 fill-light-gray-black cursor-pointer rotate-180"
+            className={classNames("dark:fill-light-gray-2 fill-light-gray-black cursor-pointer rotate-180", disabled && "text-light-gray-4")}
           />
         </button>
         <div className="flex items-center gap-2">
@@ -117,7 +117,7 @@ export const DariEduRequestsWidget = ({
               setIsChecked(newValue);
             }}
           />
-          <span className={classNames("font-bodytext-regular ", hasChecked && "text-light-gray-4")}>
+          <span className={classNames("font-bodytext-regular ", (hasChecked || disabled) && "text-light-gray-4")}>
             Нет заявок
           </span>
         </div>

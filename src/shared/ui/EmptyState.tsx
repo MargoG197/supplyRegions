@@ -38,7 +38,7 @@ export const EmptyState = ({
         <h2 className="font-headline-h2 pt-1 text-light-gray-black dark:text-light-gray-white">
           {title}
         </h2>
-        { subtitle && <p className="font-label-regular text-light-gray-5 mt-1.5 ">{ subtitle }</p>}
+        { subtitle && <p className="font-label-regular text-light-gray-5 mt-1.5 px-4">{ subtitle }</p>}
       </div>
 
       {showButton && <Button

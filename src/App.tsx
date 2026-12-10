@@ -5,6 +5,7 @@ import { useAuthStore } from './app/stores/authStore';
 import './App.css';
 import { AnimatedOutlet } from './shared/ui/AnimatedOutlet';
 import { PATHS } from './paths';
+import { SplashScreen } from './shared/ui/SplashScreen';
 
 const App = () => {
   const { currentUser, isLoading } = useAuthStore();
@@ -20,12 +21,8 @@ const App = () => {
     }
   }, [currentUser, isLoading, location.pathname, navigate]);
 
-  if (isLoading) {
-    return (
-      <div className='h-screen items-center flex flex-col justify-center'>
-        <div className='loader'></div>
-      </div>
-    );
+      if (isLoading) {
+    return <SplashScreen />;
   }
 
   return <AnimatedOutlet />;

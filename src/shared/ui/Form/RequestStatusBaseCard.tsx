@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import { StatusIcon } from './StatusIcon';
-import { Badge } from '../Badge';
+import { StatusBadge } from '../StatusBadge';
 import { REQUEST_STATUS_MAP, RequestItem } from '@/shared/types/constants';
 import { memo } from 'react';
 
@@ -58,7 +58,7 @@ export const RequestStatusBaseCard = memo(({
         <span className="font-caption-regular text-light-gray-5 dark:text-light-gray-4">
           {card.category}
         </span>
-        <Badge className='mt-2'  label={badgeInfo.label} variant={badgeInfo.variant} />
+        <StatusBadge className='mt-2'  label={badgeInfo.label} variant={badgeInfo.variant} />
       </div>
 
       <div className="shrink-0 flex flex-col text-end justify-between items-end h-full gap-1.25">
@@ -66,7 +66,7 @@ export const RequestStatusBaseCard = memo(({
           {card.num}
         </span>
         <span className="font-caption-regular font-medium text-light-gray-5 dark:text-light-gray-4">
-          {card.status !== "resolved" && 'с'} {card.date}
+          {card.status !== "resolved" && card.status !== "unreachedCalls" && card.status !== "refused" && 'с'} {card.date}
         </span>
       </div>
     </div>

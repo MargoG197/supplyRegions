@@ -20,6 +20,7 @@ import CalendarIcon from "~assets/icons/calendar-x.svg?react";
 import BoxIcon from "~assets/icons/package-x.svg?react";
 import BarcodeIcon from "~assets/icons/barcode.svg?react";
 import BanIcon from "~assets/icons/circle-off.svg?react";
+import { Badge } from "@/shared/ui/Badge";
 
 const writeOffReasons: ChipOption[] = [
   { value: "expired", label: "Просрочка", icon: <CalendarIcon /> },
@@ -194,14 +195,14 @@ export const WriteOffReportForm = forwardRef<
       {showChips && (
         <div className="w-full flex justify-between">
           {values.type && (
-            <Chip
+            <Badge
               label={values.type}
               bgColor="bg-light-gray-1"
               labelColor="text-light-gray-black"
             />
           )}
           {values.status && (
-            <Chip
+            <Badge
               label={values.status}
               bgColor={
                 values.status === "Только просмотр"

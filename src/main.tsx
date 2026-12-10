@@ -8,7 +8,7 @@ import { router } from './routesConfig.tsx';
 import { QueryProvider } from './app/providers';
 
 import './index.css';
-
+import { AppErrorBoundary } from './shared/ui/AppErrorBoundary.tsx';
 // Инициализация PWA
 const updateSW = registerSW({
   onNeedRefresh() {
@@ -23,10 +23,13 @@ document.addEventListener('visibilitychange', () => {
     updateSW(); 
   }
 });
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryProvider>
-      <RouterProvider router={router} />
+      <AppErrorBoundary>
+        <RouterProvider router={router} />
+      </AppErrorBoundary>
     </QueryProvider>
   </StrictMode>
 );

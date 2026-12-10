@@ -1,6 +1,7 @@
 import { StockInfo } from "@/shared/ui/StockInfo";
 
 export const ReportSummary = () => {
+
   return (
     <div className="flex justify-between items-center w-full">
       {/* ЛЕВАЯ ЧАСТЬ: Список данных */}

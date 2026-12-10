@@ -9,18 +9,69 @@ import { QrCodes } from "@/widgets/QrCodes/QrCodes";
 import { WithdrawalReportWidget } from "@/widgets/Reports/WithdrawalReportWidget";
 import { KnowledgeBaseWidget } from "@/widgets/KnowledgeBase/KnowledgeBaseWidget";
 import { DistributionWidget } from "@/widgets/Reports/DistributionWidget";
+import { useNavigate } from "react-router-dom";
+import { PATHS } from "@/paths";
+import { mockDistrubutionsData } from "@/shared/types/constants";
 
 export const MainTab = () => {
+  const navigate = useNavigate();
+
+  const getLatestDistributionReport = () => {
+    if (!mockDistrubutionsData.length) return null;
+
+    const sorted = [...mockDistrubutionsData].sort((a, b) => {
+      const parseDate = (str: string) => {
+        const [d, m, y] = str.split(".");
+        return new Date(`${y}-${m}-${d}`).getTime();
+      };
+      return parseDate(b.submitted) - parseDate(a.submitted);
+    });
+
+    return sorted[0];
+  };
+
+  const latestReport = getLatestDistributionReport();
+
+  // 2. Функция перехода на конкретный отчет
+  const handleGoToLatestReport = () => {
+    if (latestReport) {
+      switch (latestReport.type) {
+        case "Ведомость":
+          return navigate(PATHS.REPORTS.DISTRIBUTION_DETAIL(latestReport.id));
+        case "Инфописьмо":
+          return navigate(PATHS.REPORTS.INFO_LETTER_DETAIL(latestReport.id));
+        default:
+          return navigate(PATHS.REPORTS.ROOT);
+      }
+    } else {
+      navigate(PATHS.REPORTS.DISTRIBUTIONS);
+    }
+  };
+
+  const handleGoToRequestsWithStatus = (status?: string) => {
+    const url = status ? `${PATHS.REQUESTS}?status=${status}` : PATHS.REQUESTS;
+    navigate(url);
+  };
+  const gotoReports = () => {
+    navigate(PATHS.REPORTS.ROOT);
+  };
+ 
+
   return (
     <div className="flex flex-col gap-1">
       <Card title="Сверка за 2026 год" paddingTop="l" paddingBottom="l">
         <div className="flex flex-col gap-4 pt-1">
           <ReportSummary />
-          <ActionCard
-            label="Последний отчет о раздаче 02.02.2026"
-            className="-mt-px"
-          />
-          <Button variant="btn-B-WhiteDefault-lg">Смотреть отчеты</Button>
+          {latestReport && (
+            <ActionCard
+              label={`Последний отчет о раздаче ${latestReport?.submitted}`}
+              className="-mt-px"
+              onClick={handleGoToLatestReport}
+            />
+          )}
+          <Button onClick={gotoReports} variant="btn-B-WhiteDefault-lg">
+            Смотреть отчеты
+          </Button>
         </div>
       </Card>
       <Card>
@@ -39,34 +90,37 @@ export const MainTab = () => {
         paddingBottom="l"
       >
         <div className="flex flex-col gap-2 w-full pt-1 pb-4 max-w-125">
-          {/* Новые заявки (Голубая) */}
+          {/* Новые заявки */}
           <StatusCard
             label="Новые заявки"
             value={28}
             className="bg-[#D6E8FF]"
             textClassName="text-[#00468C]"
-            onClick={() => console.log("Переход к новым заявкам")}
+            onClick={() => handleGoToRequestsWithStatus("new")}
           />
-          {/* Не обработанные (Желтая) */}
+          {/* Не обработанные */}
           <StatusCard
             label="Не обработанные заявки"
             value={3}
             className="bg-light-bg-warning-secondary"
             textClassName="text-light-text-warning-default"
-            onClick={() => console.log("Переход к необработанным")}
+            onClick={() => handleGoToRequestsWithStatus("unprocessed")}
           />
-          {/* Критические (Красная) */}
+          {/* Критические */}
           <StatusCard
             label="Критические заявки"
             value={1}
             className="bg-light-bg-danger-secondary"
             textClassName="text-light-text-danger-default"
-            onClick={() => console.log("Переход к критическим")}
+            onClick={() => handleGoToRequestsWithStatus("critical")}
           />
         </div>
         <div className="flex flex-col w-full max-w-125">
           {" "}
-          <Button variant="btn-B-WhiteDefault-lg">
+          <Button
+            onClick={() => handleGoToRequestsWithStatus()}
+            variant="btn-B-WhiteDefault-lg"
+          >
             Перейти ко всем заявкам
           </Button>
         </div>

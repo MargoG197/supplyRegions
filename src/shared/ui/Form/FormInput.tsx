@@ -15,11 +15,12 @@ interface FormInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "ty
   mode?: InputMode;
   rightElement?: ReactNode;
   externalError?: string | null
+  disabled?: boolean
 }
 
 export const FormInput = forwardRef<HTMLInputElement, FormInputProps>(
   (
-    { label, hint, className, mode = "text", rightElement, onChange, externalError, value, ...props },
+    { label, hint, className, mode = "text", rightElement, onChange, externalError, value, disabled, ...props },
     ref,
   ) => {
     const [error, setError] = useState<string | null>(null);
@@ -79,7 +80,7 @@ export const FormInput = forwardRef<HTMLInputElement, FormInputProps>(
 
     return (
       <div className="flex flex-col gap-1.5 w-full items-start">
-        <label className="font-caption-regular text-light-gray-black dark:text-light-gray-1">
+        <label className={classNames("font-caption-regular dark:text-light-gray-1")}>
           {label}
         </label>
 
@@ -90,12 +91,13 @@ export const FormInput = forwardRef<HTMLInputElement, FormInputProps>(
             onChange={handleChange}
             type={computedType}
             inputMode={computedInputMode}
+            disabled={disabled}
             className={classNames(
               "w-full min-h-12 px-3 py-3.75 bg-light-gray-1 dark:bg-light-gray-6 rounded-xs outline-none",
-              "font-bodytext-regular text-light-gray-black dark:text-light-gray-white",
+              "font-bodytext-regular  dark:text-light-gray-white",
               "placeholder:text-light-gray-4 dark:placeholder:text-light-gray-5",
               displayError && "ring-1 ring-light-error-red",
-              // rightElement && "pr-10",
+              disabled && 'text-light-gray-4',
               className,
             )}
             {...props}
@@ -112,7 +114,7 @@ export const FormInput = forwardRef<HTMLInputElement, FormInputProps>(
           <span
             className={classNames(
               "font-caption-regular",
-              displayError ? "text-light-error-red" : "text-light-gray-5 dark:text-light-gray-4",
+              displayError ? "text-light-error-red" : "text-light-gray-4 dark:text-light-gray-3",
             )}
           >
             {displayHint}

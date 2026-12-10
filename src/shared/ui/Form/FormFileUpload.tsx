@@ -100,7 +100,8 @@ export const FormFileUpload = ({
       >
         <div
           className={classNames(
-            "shrink-0 text-light-gray-black dark:text-light-gray-white",
+            "shrink-0  dark:text-light-gray-white",
+            disabled && 'text-light-gray-4',
             gap,
           )}
         >

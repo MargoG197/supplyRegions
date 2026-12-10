@@ -1,5 +1,6 @@
 import { YellowInfoBox } from "@/shared/ui/InfoBox";
 import { SmallQr } from "./SmallQr";
+import { EmptyState } from "@/shared/ui/EmptyState";
 
 interface QrCardData {
   id: string;
@@ -49,7 +50,24 @@ const mockData: QrCardData[] = [
   // },
 ];
 
+
+
 export const QrCodesContent = () => {
+
+  const currentData = mockData;
+  const isEmpty = currentData.length === 0;
+
+  if (isEmpty) {
+        return (<EmptyState
+          title="Нет доступных QR-кодов"
+          subtitle="К вам не привязаны активные магазины."
+          showButton={false}
+          bgColor="bg-transparent"
+          className="min-h-full"
+        />)
+      } 
+        
+
   return (
     <>
       <div className="w-full mx-auto bg-light-gray-white h-[90%]">

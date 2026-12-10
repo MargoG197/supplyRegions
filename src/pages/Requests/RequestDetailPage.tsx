@@ -5,7 +5,7 @@ import { PATHS } from "@/paths";
 import { mockRequests, REQUEST_STATUS_MAP } from "@/shared/types/constants";
 import { BaseView } from "@/shared/ui/BaseView";
 import { Card } from "@/shared/ui/Card";
-import { Badge } from "@/shared/ui/Badge";
+import { StatusBadge } from "@/shared/ui/StatusBadge";
 import SVGCopyButton from "@/shared/ui/SVGCopyButton/SVGCopyButton";
 import { InfoBox } from "@/shared/ui/InfoBox";
 import { maskEmail, maskPhone } from "@/shared/utils/helperFunctions";
@@ -61,7 +61,7 @@ export const RequestDetailPage = () => {
           )}
         >
           <Card paddingTop="l" paddingBottom="l">
-            <Badge label={badgeInfo.label} variant={badgeInfo.variant} />
+            <StatusBadge label={badgeInfo.label} variant={badgeInfo.variant} />
             {request.status === "refused" && (
               <InfoBox variant="error" className="mt-4" px="px-4">
                 В помощи отказано

@@ -108,7 +108,7 @@ const isViewOnly =
         <div
           className={classNames(
             "flex flex-col items-start text-start justify-start gap-4 py-5 px-4 overflow-auto rounded-m bg-light-gray-white",
-            isDirty ? "h-[82.5%]" : "h-[89%]",
+            isDirty ? "mb-32.5" : "mb-20.75",
           )}
         >
           <WriteOffReportForm

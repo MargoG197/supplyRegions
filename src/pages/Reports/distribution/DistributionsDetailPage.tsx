@@ -47,7 +47,7 @@ export const DistributionsDetailPage = () => {
     const timer = setTimeout(() => {
       const data: DistributionReportFormValues = {
         ...report,
-        requests: [], // TODO: подтянуть прикреплённые заявки отчёта
+        requests: report.requests || [], // TODO: подтянуть прикреплённые заявки отчёта
         actFile: null,
         photos: [],
         numberOfFamilyMembers: "",
@@ -120,7 +120,7 @@ export const DistributionsDetailPage = () => {
         <div
           className={classNames(
             "flex flex-col items-start text-start justify-start overflow-auto rounded-m",
-            isDirty ? "h-[82.5%]" : "h-[89%]",
+            isDirty ? "mb-32.5" : "mb-20.75",
           )}
         >
           <DistributionReportForm

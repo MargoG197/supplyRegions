@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { IReportsData } from "../types/constants";
-import { Chip } from "./Chip";
 import { PATHS } from "@/paths";
+import { Badge } from "./Badge";
 
 export const ReportCard = ({ report }: { report: IReportsData }) => {
   const navigate = useNavigate();
@@ -47,8 +47,8 @@ export const ReportCard = ({ report }: { report: IReportsData }) => {
       className="flex shrink-0 flex-col gap-3 cursor-pointer items-start w-full h-fit px-3 py-3.75 bg-light-gray-1 rounded-xs font-caption-regular"
     >
       <div className="flex justify-between w-full">
-        <Chip label={report.type} bgColor="bg-light-gray-white" />
-        <Chip
+        <Badge label={report.type} bgColor="bg-light-gray-white" />
+        <Badge
           label={report.status}
           bgColor={
             report.status == "Только просмотр"
@@ -69,7 +69,7 @@ export const ReportCard = ({ report }: { report: IReportsData }) => {
           <p className="text-light-gray-5 text-left">Причина списания</p>
           <div className="flex flex-wrap gap-2 mt-0.5">
             {data.reasons.map((reason: string, i: number) => (
-              <Chip key={i} label={reason} bgColor="bg-light-gray-white" />
+              <Badge key={i} label={reason} bgColor="bg-light-gray-white" />
             ))}
           </div>
         </div>
@@ -87,13 +87,13 @@ export const ReportCard = ({ report }: { report: IReportsData }) => {
       <div className="flex flex-col justify-between w-full ">
         <div className="flex justify-between text-left text-light-gray-5">
           {report.type && <p className="flex-1">{getDateLabel(report.type)}</p>}
-          <p className="flex-1 ml-1.5">Вес</p>
+          <p className="flex-1 ">Вес</p>
           {showSets && <p className="flex-1 ml-1.75">Наборы</p>}
         </div>
         
         <div className="flex justify-between text-left">
           <p className="flex-1 ">{report.date}</p>
-          <p className="flex-1 ml-1.5">{report.weight}</p>
+          <p className="flex-1 ">{report.weight}</p>
           {showSets && <p className="flex-1 ml-1.75">{data.sets} шт</p>}
         </div>
       </div>
