@@ -29,7 +29,6 @@ import { NotFoundPage } from "./shared/ui/NotFoundPage";
 import { RouteError } from "./shared/ui/RouteError";
 import { ProtectedRoute } from "./shared/ui/ProtectedRoute";
 
-
 export const router = createBrowserRouter([
   {
     path: PATHS.ROOT,
@@ -38,8 +37,12 @@ export const router = createBrowserRouter([
     children: [
       // --- ПУБЛИЧНЫЕ ---
       {
-        path: PATHS.REGISTRATION,
-        element: <RegistrationPage />,
+        path: PATHS.AUTH.SET_PASSWORD,
+        element: <RegistrationPage mode="invite" />,
+      },
+      {
+        path: PATHS.AUTH.RESET_PASSWORD,
+        element: <RegistrationPage mode="reset" />,
       },
       {
         path: PATHS.LOGIN,
@@ -79,7 +82,10 @@ export const router = createBrowserRouter([
           { path: "withdrawal", element: <CreateWithdrawalReport /> },
           { path: "write-off", element: <CreateWriteOffReport /> },
           { path: "distribution", element: <Distribution /> },
-          { path: "distribution-report", element: <CreateDistributionReport /> },
+          {
+            path: "distribution-report",
+            element: <CreateDistributionReport />,
+          },
           { path: "info-letter-report", element: <CreateInfoLetterReport /> },
           { path: "withdrawal/:id", element: <WithdrawalDetailPage /> },
           { path: "write-off/:id", element: <WritesOffDetailPage /> },

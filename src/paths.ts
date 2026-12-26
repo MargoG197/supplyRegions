@@ -4,8 +4,11 @@ export const PATHS = {
   // Корень
   ROOT: "/",
 
-  // Регистрация
-  REGISTRATION: "/registration",
+  AUTH: {
+  SET_PASSWORD: "/auth/set-password",
+  RESET_PASSWORD: "/auth/reset-password",
+  },
+  
   LOGIN: "/login",
   REINSTATE_PASSWORD: "/reinstate-password",
 

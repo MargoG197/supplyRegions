@@ -16,7 +16,11 @@ import { authService } from "@/services/authService";
 import { PATHS } from "@/paths";
 import { parseApiError } from "@/shared/api/http";
 
-export const RegistrationPage = () => {
+export const RegistrationPage = ({
+  mode = "invite",
+}: {
+  mode?: "invite" | "reset";
+}) => {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [password2, setPassword2] = useState("");
@@ -24,9 +28,9 @@ export const RegistrationPage = () => {
   const [success, setSuccess] = useState(false);
   const [expiredLink, setExpiredLink] = useState(false);
 
-   const [searchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const token = searchParams.get('token') ?? '';
+  const token = searchParams.get("token") ?? "";
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -39,15 +43,27 @@ export const RegistrationPage = () => {
     setError(null);
     setIsSubmitting(true);
     try {
-      await authService.inviteAccept({ token, new_password: password });
+      if (mode === "invite") {
+        await authService.inviteAccept({ token, new_password: password });
+      } else {
+        await authService.passwordResetConfirm({
+          token,
+          new_password: password,
+        });
+      }
       setSuccess(true);
       setTimeout(() => navigate(PATHS.LOGIN, { replace: true }), 2000);
     } catch (e) {
       const err = parseApiError(e);
       if (err.status === 410) {
         setExpiredLink(true);
+      } else if (err.status === 429) {
+        setError("Слишком много попыток. Попробуйте позже.");
       } else {
-        setError(err.message || 'Не удалось сохранить пароль');
+        setError(
+          err.message ||
+            "Не удалось сохранить изменения. Проверьте интернет соединение и повторите.",
+        );
       }
     } finally {
       setIsSubmitting(false);
@@ -96,18 +112,61 @@ export const RegistrationPage = () => {
   const isPasswordMatch = password.length > 0 && password === password2;
   const isPasswordMismatch = password2.length > 0 && !isPasswordMatch;
 
+  const isInvite = mode === "invite";
+  const pageTitle = isInvite ? "Регистрация" : "Сброс пароля";
+  const expiredText = isInvite ? (
+    <p>
+      Срок действия ссылки истёк. Обратитесь к <br /> сотруднику Фонда - он
+      отправит новое
+      <br />
+      приглашение.
+    </p>
+  ) : (
+    "Срок действия ссылки истёк. Запросите восстановление пароля заново."
+  );
 
-  if (success) return (<EmptyStateModal showMainButton={false} bgColor="bg-light-gray-1" showOnBack={false} title="Регистрация" open={success} onOpenChange={setSuccess} emptyTitle="Пароль успешно задан!" subtitle={<p>Сейчас вы будете перенаправлены на вход в<br/> приложение</p>} />);
-  if (expiredLink) return (<EmptyStateModal showMainButton={false} bgColor="bg-light-gray-1" showOnBack={false} title="Регистрация" open={expiredLink} onOpenChange={setExpiredLink} emptyTitle="Ссылка недействительна" subtitle={<p> Срок действия ссылки истёк. Обратитесь к <br/> сотруднику Фонда - он отправит новое<br/>приглашение.</p>} />);
-  
- return (
+  if (success)
+    return (
+      <EmptyStateModal
+        showMainButton={false}
+        bgColor="bg-light-gray-1"
+        showOnBack={false}
+        title={pageTitle}
+        open={success}
+        onOpenChange={setSuccess}
+        emptyTitle="Пароль успешно задан!"
+        subtitle={
+          <p>
+            Сейчас вы будете перенаправлены на вход в<br /> приложение
+          </p>
+        }
+      />
+    );
+  if (expiredLink)
+    return (
+      <EmptyStateModal
+        showMainButton={false}
+        bgColor="bg-light-gray-1"
+        showOnBack={false}
+        title="Регистрация"
+        open={expiredLink}
+        onOpenChange={setExpiredLink}
+        emptyTitle="Ссылка недействительна"
+        subtitle={expiredText}
+      />
+    );
+
+  return (
     <TabPageLayout title="Регистрация" showOnBack={false}>
       <div className="w-full mx-auto">
         <Card paddingTop="l" paddingBottom="l">
           {error && (
-            <InfoBox className="mb-5 tracking-wider" onClose={() => setError(null)} variant="error">
-              Не удалось сохранить изменения.<br/> Проверьте интернет соединение и
-              повторите.
+            <InfoBox
+              className="mb-5 tracking-wider"
+              onClose={() => setError(null)}
+              variant="error"
+            >
+              {error}
             </InfoBox>
           )}
           <p className="font-bodytext-m mb-4">Введите и подтвердите пароль</p>
@@ -136,7 +195,7 @@ export const RegistrationPage = () => {
                   />
                 ) : (
                   <EyeOff
-                      className={classNames(
+                    className={classNames(
                       "cursor-pointer",
                       !isPasswordValid && password.length
                         ? "text-light-error-red"
@@ -202,7 +261,7 @@ export const RegistrationPage = () => {
                   />
                 ) : (
                   <EyeOff
-                      className={classNames(
+                    className={classNames(
                       "cursor-pointer",
                       isPasswordMismatch
                         ? "text-light-error-red"
@@ -228,10 +287,12 @@ export const RegistrationPage = () => {
         >
           <div className="w-full flex flex-col justify-center">
             <Button
-              disabled={!isPasswordValid || !isPasswordMatch || isSubmitting || !token}
+              disabled={
+                !isPasswordValid || !isPasswordMatch || isSubmitting || !token
+              }
               onClick={handleSubmit}
               variant="btn-B-GreenDefault-lg"
-              className={classNames(error && "border-2 border-light-error-red" )}
+              className={classNames(error && "border-2 border-light-error-red")}
             >
               Зарегистрироваться
             </Button>{" "}

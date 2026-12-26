@@ -1,11 +1,11 @@
-import axios, { AxiosError, type InternalAxiosRequestConfig } from 'axios';
-import { ValidationError } from '../types/auth';
-import { DetailError } from '../types/api';
+import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
+import { ValidationError } from "../types/auth";
+import { DetailError } from "../types/api";
 
-export const ACCESS_KEY = 'access_token';
-export const REFRESH_KEY = 'refresh_token';
+export const ACCESS_KEY = "access_token";
+export const REFRESH_KEY = "refresh_token";
 
-const API_URL = import.meta.env.VITE_API_URL ?? '';
+const API_URL = import.meta.env.VITE_API_URL ?? "";
 
 export const http = axios.create({
   baseURL: API_URL,
@@ -51,15 +51,16 @@ http.interceptors.response.use(
   async (error: AxiosError) => {
     const original = error.config as RetryConfig | undefined;
     const status = error.response?.status;
-    const url = original?.url ?? '';
+    const url = original?.url ?? "";
 
-    if (
-      status === 401 &&
-      original &&
-      !original._retry &&
-      !url.includes('/auth/refresh/') &&
-      !url.includes('/auth/login/')
-    ) {
+    const isPublicAuthApi =
+      url.includes("/api/v1/auth/login/") ||
+      url.includes("/api/v1/auth/refresh/") ||
+      url.includes("/api/v1/auth/password-reset/request/") ||
+      url.includes("/api/v1/auth/password-reset/confirm/") ||
+      url.includes("/api/v1/auth/invites/accept/");
+
+    if (status === 401 && original && !original._retry && !isPublicAuthApi) {
       original._retry = true;
 
       if (isRefreshing) {
@@ -101,13 +102,13 @@ export function parseApiError(error: unknown): ApiError {
   const status = axiosErr.response?.status ?? 0;
   const data = axiosErr.response?.data;
 
-  if (data && typeof data === 'object' && 'detail' in data) {
+  if (data && typeof data === "object" && "detail" in data) {
     return { status, message: String(data.detail) };
   }
-  if (data && typeof data === 'object') {
+  if (data && typeof data === "object") {
     const fields = data as Record<string, string[]>;
     const first = Object.values(fields)[0]?.[0];
-    return { status, message: first ?? 'Ошибка запроса', fields };
+    return { status, message: first ?? "Ошибка запроса", fields };
   }
-  return { status, message: axiosErr.message || 'Сетевая ошибка' };
+  return { status, message: axiosErr.message || "Сетевая ошибка" };
 }

@@ -1,21 +1,21 @@
-import { create } from 'zustand';
+import { create } from "zustand";
 
-import { ACCESS_KEY, REFRESH_KEY } from '@/shared/api/http';
-import { AuthUser, JwtPayload, LoginRequest } from '@/shared/types/auth';
-import { authService } from '@/services/authService';
+import { ACCESS_KEY, REFRESH_KEY } from "@/shared/api/http";
+import { AuthUser, JwtPayload, LoginRequest } from "@/shared/types/auth";
+import { authService } from "@/services/authService";
 
-const USER_KEY = 'auth_user';
+const USER_KEY = "auth_user";
 
 function decodeJwt(token: string): JwtPayload | null {
   try {
-    const [, payload] = token.split('.');
+    const [, payload] = token.split(".");
     if (!payload) return null;
-    const base64 = payload.replace(/-/g, '+').replace(/_/g, '/');
+    const base64 = payload.replace(/-/g, "+").replace(/_/g, "/");
     const json = decodeURIComponent(
       atob(base64)
-        .split('')
-        .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-        .join(''),
+        .split("")
+        .map((c) => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
+        .join(""),
     );
     return JSON.parse(json) as JwtPayload;
   } catch {
@@ -88,7 +88,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       id: payload?.user_id ?? 0,
       email: payload?.email ?? data.email,
       full_name: payload?.email ?? data.email,
-      role: payload?.role ?? 'curator',
+      role: payload?.role ?? "curator",
     };
     localStorage.setItem(USER_KEY, JSON.stringify(user));
 
@@ -148,4 +148,4 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 }));
 
 export const isStaff = (u: AuthUser | null) =>
-  !!u && (u.role === 'staff' || u.role === 'superadmin');
+  !!u && (u.role === "staff" || u.role === "superadmin");
