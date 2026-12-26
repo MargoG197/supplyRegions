@@ -12,6 +12,7 @@ import { DistributionWidget } from "@/widgets/Reports/DistributionWidget";
 import { useNavigate } from "react-router-dom";
 import { PATHS } from "@/paths";
 import { mockDistrubutionsData } from "@/shared/types/constants";
+import { InstallAppBanner } from "@/widgets/intsallAppBanner/InstallAppBanner";
 
 export const MainTab = () => {
   const navigate = useNavigate();
@@ -110,8 +111,8 @@ export const MainTab = () => {
           <StatusCard
             label="Критические заявки"
             value={1}
-            className="bg-light-bg-danger-secondary"
-            textClassName="text-light-text-danger-default"
+            className="bg-light-red-secondary"
+            textClassName="text-light-error-red-secondary"
             onClick={() => handleGoToRequestsWithStatus("critical")}
           />
         </div>
@@ -131,6 +132,7 @@ export const MainTab = () => {
           <KnowledgeBaseWidget />
         </div>
       </Card>
+       <InstallAppBanner />
     </div>
   );
 };

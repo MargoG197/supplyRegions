@@ -46,6 +46,13 @@ export default defineConfig({
             purpose: "maskable",
           },
         ],
+        related_applications: [
+      {
+        platform: "webapp",
+        url: "/manifest.webmanifest",
+        id: "/",
+      },
+    ],
       },
       // Настройки Workbox для офлайн-режима
       workbox: {
