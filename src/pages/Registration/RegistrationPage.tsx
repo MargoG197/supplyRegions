@@ -11,17 +11,48 @@ import CrossIcon from "@/assets/icons/cross.svg?react";
 import { InfoBox } from "@/shared/ui/InfoBox";
 import classNames from "classnames";
 import { EmptyStateModal } from "@/shared/ui/EmptyStateModal";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { authService } from "@/services/authService";
+import { PATHS } from "@/paths";
+import { parseApiError } from "@/shared/api/http";
 
 export const RegistrationPage = () => {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [password2, setPassword2] = useState("");
   const [showPassword2, setShowPassword2] = useState(false);
-  const [showInfo, setShowInfo] = useState(true);
   const [success, setSuccess] = useState(false);
   const [expiredLink, setExpiredLink] = useState(false);
 
-  const handleSubmit = () => { };
+   const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const token = searchParams.get('token') ?? '';
+  const [error, setError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async () => {
+    if (!isPasswordValid || !isPasswordMatch) return;
+    if (!token) {
+      setExpiredLink(true);
+      return;
+    }
+    setError(null);
+    setIsSubmitting(true);
+    try {
+      await authService.inviteAccept({ token, new_password: password });
+      setSuccess(true);
+      setTimeout(() => navigate(PATHS.LOGIN, { replace: true }), 2000);
+    } catch (e) {
+      const err = parseApiError(e);
+      if (err.status === 410) {
+        setExpiredLink(true);
+      } else {
+        setError(err.message || 'Не удалось сохранить пароль');
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   const checks = useMemo(
     () => [
@@ -73,8 +104,8 @@ export const RegistrationPage = () => {
     <TabPageLayout title="Регистрация" showOnBack={false}>
       <div className="w-full mx-auto">
         <Card paddingTop="l" paddingBottom="l">
-          {showInfo && (
-            <InfoBox className="mb-5 tracking-wider" onClose={() => setShowInfo(false)} variant="error">
+          {error && (
+            <InfoBox className="mb-5 tracking-wider" onClose={() => setError(null)} variant="error">
               Не удалось сохранить изменения.<br/> Проверьте интернет соединение и
               повторите.
             </InfoBox>
@@ -197,10 +228,10 @@ export const RegistrationPage = () => {
         >
           <div className="w-full flex flex-col justify-center">
             <Button
-              disabled={!isPasswordValid || !isPasswordMatch} 
+              disabled={!isPasswordValid || !isPasswordMatch || isSubmitting || !token}
               onClick={handleSubmit}
               variant="btn-B-GreenDefault-lg"
-              className={classNames(showInfo && "border-2 border-light-error-red" )}
+              className={classNames(error && "border-2 border-light-error-red" )}
             >
               Зарегистрироваться
             </Button>{" "}

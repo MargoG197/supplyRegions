@@ -1,6 +1,9 @@
 import { RequestStatusForFilterBadges } from "@/widgets/Requests/DariEduRequestsWidget";
 import { BadgeVariant } from "../ui/StatusBadge";
 
+
+export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 type RequestStatus = Exclude<RequestStatusForFilterBadges, "all">;
 export interface RequestItem {
   id: string;

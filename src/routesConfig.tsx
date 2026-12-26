@@ -27,6 +27,8 @@ import { DistributionsDetailPage } from "./pages/Reports/distribution/Distributi
 import { InfiLettersDetailPage } from "./pages/Reports/info_letter/InfiLettersDetailPage";
 import { NotFoundPage } from "./shared/ui/NotFoundPage";
 import { RouteError } from "./shared/ui/RouteError";
+import { ProtectedRoute } from "./shared/ui/ProtectedRoute";
+
 
 export const router = createBrowserRouter([
   {
@@ -34,10 +36,7 @@ export const router = createBrowserRouter([
     element: <App />,
     errorElement: <RouteError />,
     children: [
-      // {
-      //   index: true,
-      //   element: <Navigate to={PATHS.CURATOR.MAIN} replace />,
-      // },
+      // --- ПУБЛИЧНЫЕ ---
       {
         path: PATHS.REGISTRATION,
         element: <RegistrationPage />,
@@ -50,65 +49,63 @@ export const router = createBrowserRouter([
         path: PATHS.REINSTATE_PASSWORD,
         element: <ReinstatePasswordPage />,
       },
-      {
-        path: PATHS.CURATOR.ROOT,
-        element: <CuratorPage />,
-        children: [
-          { index: true, element: <Navigate to="main" replace /> },
-          { path: "main", element: <MainTab /> },
-        ],
-      },
-      {
-        path: PATHS.PROFILE,
-        element: <Profile />,
-      },
 
-      // --- БЛОК ОТЧЕТОВ (ReportsTab выступает как Layout) ---
+      // --- ПРИВАТНЫЕ (всё остальное под ProtectedRoute) ---
       {
-        path: PATHS.REPORTS.ROOT,
-        element: <ReportsTab />, // Оборачивает все вкладки в табы и TabBar
+        element: <ProtectedRoute />,
         children: [
-          // Автоматический редирект с /reports на /reports/withdrawals
-          { index: true, element: <Navigate to="withdrawals" replace /> },
-
-          // Новые вкладки (списки)
-          { path: "withdrawals", element: <WithdrawalReports /> },
-          { path: "writes-off", element: <WriteOffReports /> },
-          { path: "distributions", element: <DistrubutionReports /> },
+          {
+            path: PATHS.CURATOR.ROOT,
+            element: <CuratorPage />,
+            children: [
+              { index: true, element: <Navigate to="main" replace /> },
+              { path: "main", element: <MainTab /> },
+            ],
+          },
+          {
+            path: PATHS.PROFILE,
+            element: <Profile />,
+          },
+          {
+            path: PATHS.REPORTS.ROOT,
+            element: <ReportsTab />,
+            children: [
+              { index: true, element: <Navigate to="withdrawals" replace /> },
+              { path: "withdrawals", element: <WithdrawalReports /> },
+              { path: "writes-off", element: <WriteOffReports /> },
+              { path: "distributions", element: <DistrubutionReports /> },
+            ],
+          },
+          { path: "withdrawal", element: <CreateWithdrawalReport /> },
+          { path: "write-off", element: <CreateWriteOffReport /> },
+          { path: "distribution", element: <Distribution /> },
+          { path: "distribution-report", element: <CreateDistributionReport /> },
+          { path: "info-letter-report", element: <CreateInfoLetterReport /> },
+          { path: "withdrawal/:id", element: <WithdrawalDetailPage /> },
+          { path: "write-off/:id", element: <WritesOffDetailPage /> },
+          { path: "distribution/:id", element: <DistributionsDetailPage /> },
+          { path: "info-letter/:id", element: <InfiLettersDetailPage /> },
+          {
+            path: PATHS.REQUESTS,
+            children: [
+              { index: true, element: <RequestTab /> },
+              { path: ":id", element: <RequestDetailPage /> },
+            ],
+          },
+          {
+            path: PATHS.QR,
+            element: <QrTab />,
+          },
+          {
+            path: PATHS.KNOWLEDGE_BASE,
+            element: <KnowledgeBase />,
+          },
         ],
-      },
-      { path: "withdrawal", element: <CreateWithdrawalReport /> },
-      { path: "write-off", element: <CreateWriteOffReport /> },
-      { path: "distribution", element: <Distribution /> },
-      { path: "distribution-report", element: <CreateDistributionReport /> },
-      { path: "info-letter-report", element: <CreateInfoLetterReport /> },
-      { path: "withdrawal/:id", element: <WithdrawalDetailPage /> },
-      { path: "write-off/:id", element: <WritesOffDetailPage /> },
-      { path: "distribution/:id", element: <DistributionsDetailPage /> },
-      { path: "info-letter/:id", element: <InfiLettersDetailPage /> },
-      // --- БЛОК ЗАЯВОК ---
-      {
-        path: PATHS.REQUESTS,
-        children: [
-          { index: true, element: <RequestTab /> },
-          { path: ":id", element: <RequestDetailPage /> },
-        ],
-      },
-
-      {
-        path: PATHS.QR,
-        element: <QrTab />,
-      },
-      {
-        path: PATHS.KNOWLEDGE_BASE,
-        element: <KnowledgeBase />,
       },
     ],
   },
-
-  // Fallback (если пользователь ввел неверный URL)
-  { 
-        path: "*", 
-        element: <NotFoundPage /> 
-      },
+  {
+    path: "*",
+    element: <NotFoundPage />,
+  },
 ]);

@@ -11,22 +11,36 @@ import classNames from "classnames";
 import { InfoBox } from "@/shared/ui/InfoBox";
 import { useNavigate } from "react-router-dom";
 import { PATHS } from "@/paths";
+import { useAuthStore } from "@/app/stores/authStore";
+import { parseApiError } from "@/shared/api/http";
+import { EMAIL_RE } from "@/shared/types/constants";
 
 export const LoginPage = () => {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const [showInfo, setShowInfo] = useState(true);
+  const { login, isLoading } = useAuthStore();
   const navigate = useNavigate();
 
-  const handleGoTo = () => {
-    navigate(PATHS.REINSTATE_PASSWORD);
+  const handleGoTo = () => navigate(PATHS.REINSTATE_PASSWORD);
+
+  const handleSubmit = async () => {
+    setError(null);
+    try {
+      await login({ email, password });
+      navigate(PATHS.CURATOR.MAIN, { replace: true });
+    } catch (e) {
+      const err = parseApiError(e);
+      if (err.status === 429) setError('Слишком много попыток. Попробуйте позже.');
+      else if (err.status === 401) setError('Неверный email или пароль');
+      else if (err.status === 403) setError('Учётная запись заблокирована');
+      else setError(err.message || 'Не удалось войти');
+    }
   };
 
-  // setTimeout( handleGoToMain, 5000)
-  const handleSubmit = () => {};
-
+  
   const checks = useMemo(
     () => [
       {
@@ -64,18 +78,19 @@ export const LoginPage = () => {
     ],
     [password],
   );
-
   const isPasswordValid = checks.every((check) => check.isValid);
-  const isEmailValid = true
-  // const isPasswordMatch = password.length > 0 && password === password2;
-  // const isPasswordMismatch = password2.length > 0 && !isPasswordMatch;
+  const isEmailValid = EMAIL_RE.test(email.trim());
+
+  const canSubmit = isPasswordValid && isEmailValid && !isLoading;
+  const showInfo = !!error;
+ 
 
   return (
     <TabPageLayout title="Войдите в профиль" showOnBack={false}>
       <div className="w-full mx-auto">
         <Card paddingTop="l" paddingBottom="l">
           {showInfo && (
-            <InfoBox className="mb-5 tracking-wider" onClose={() => setShowInfo(false)} variant="error">
+            <InfoBox className="mb-5 tracking-wider" onClose={() => setError(null)} variant="error">
               Не удалось войти в приложение.<br/> Проверьте интернет соединение и повторите.
             </InfoBox>
           )}
@@ -142,7 +157,7 @@ export const LoginPage = () => {
         >
           <div className="w-full flex flex-col justify-center">
             <Button
-              disabled={!isPasswordValid || !isEmailValid}
+              disabled={!canSubmit}
               onClick={handleSubmit}
               variant="btn-B-GreenDefault-lg"
               className={classNames(

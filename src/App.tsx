@@ -8,10 +8,16 @@ import { PATHS } from "./paths";
 import { SplashScreen } from "./shared/ui/SplashScreen";
 import { useAppStateStore } from "./app/stores/appStateStore";
 
+
 const App = () => {
-  const { currentUser, isLoading } = useAuthStore();
+  const { currentUser, isLoading, init } = useAuthStore();
   const navigate = useNavigate();
   const location = useLocation();
+
+  
+    useEffect(() => {
+    init();
+  }, [init]);
 
   useEffect(() => {
     if (isLoading) return;

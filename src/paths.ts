@@ -19,7 +19,7 @@ export const PATHS = {
   // Отчеты
   REPORTS: {
     ROOT: "/reports",
-    
+
     // Списки отчетов
     WITHDRAWALS: "/reports/withdrawals",
     WRITES_OFF: "/reports/writes-off",
