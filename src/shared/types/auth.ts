@@ -1,5 +1,5 @@
 // Auth /api/v1/auth/ — snake_case, как в API
-import type { UserRole, UserStatus } from './enums';
+import type { CuratorRole, UserStatus } from './enums';
 
 export interface LoginRequest {
   email: string;
@@ -46,7 +46,7 @@ export interface AuthUser {
   id: number;
   email: string;
   full_name: string;
-  role: UserRole;
+  role: CuratorRole;
   status?: UserStatus;
   is_archived?: boolean;
 }
@@ -54,7 +54,11 @@ export interface AuthUser {
 export interface JwtPayload {
   user_id?: number;
   email?: string;
-  role?: UserRole;
+  role?: CuratorRole;
   exp?: number;
   iat?: number;
+}
+
+export interface InviteLinkResponse {
+  url: string;
 }

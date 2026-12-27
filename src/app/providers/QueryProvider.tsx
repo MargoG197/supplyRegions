@@ -11,7 +11,13 @@ export const QueryProvider = ({ children }: QueryProviderProps) => {
   return (
     <PersistQueryClientProvider
       client={queryClient}
-      persistOptions={{ persister }}
+      persistOptions={{
+        persister,
+        maxAge: 24 * 60 * 60 * 1000,
+        dehydrateOptions: {
+          shouldDehydrateQuery: (query) => query.state.status === 'success',
+        },
+      }}
     >
       {children}
       <ReactQueryDevtools initialIsOpen={false} />
