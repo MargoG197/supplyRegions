@@ -16,15 +16,15 @@ export const writeoffsService = {
       .then((r) => r.data),
 
   create: (data: WriteOffCreateRequest) => {
-    const form = new FormData();
-    form.append("date", data.date);
-    form.append("weight", data.weight);
-    data.reasons.forEach((r) => form.append("reasons", String(r)));
-    form.append("photo", data.photo);
-    return http
-      .post<WriteOffCreateResponse>("/api/v1/pwa/writeoffs/", form)
-      .then((r) => r.data);
-  },
+  const form = new FormData();
+  form.append("date", data.date);
+  form.append("weight", data.weight);
+  data.reasons.forEach((r) => form.append("reasons", String(r)));
+  data.photo.forEach((f) => form.append("photo", f));
+  return http
+    .post<WriteOffCreateResponse>("/api/v1/pwa/writeoffs/", form)
+    .then((r) => r.data);
+},
 
   patch: (id: number | string, data: PatchedWriteOffList) =>
     http

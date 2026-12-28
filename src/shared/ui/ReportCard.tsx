@@ -1,44 +1,77 @@
+// src/shared/ui/ReportCard/ReportCard.tsx
 import { useNavigate } from "react-router-dom";
-import { IReportsData } from "../types/constants";
 import { PATHS } from "@/paths";
 import { Badge } from "./Badge";
+import type { WithdrawalList } from "@/shared/types/withdrawals";
+import type { DistributionList } from "@/shared/types/distributions";
+import type { WriteOffList } from "@/shared/types/writeOffs";
 
-export const ReportCard = ({ report }: { report: IReportsData }) => {
+/** Объединённый тип для карточки отчёта (данные из API). */
+export type ReportCardData =
+  | ({ kind: "withdrawal" } & WithdrawalList)
+  | ({ kind: "distribution" } & DistributionList)
+  | ({ kind: "info_letter" } & DistributionList)
+  | ({ kind: "writeoff" } & WriteOffList);
+
+export const ReportCard = ({ report }: { report: ReportCardData }) => {
   const navigate = useNavigate();
 
-  const getDateLabel = (type: string) => {
-    switch (type) {
-      case "Списание":
-        return "Дата списания";
-      case "Ведомость":
-        return "Дата раздачи";
-      case "Инфописьмо":
-        return "Дата раздачи";
-      default:
-        return "Дата выемки";
-    }
-  };
-
   const handleNavigate = () => {
-    switch (report.type) {
-      case "Списание":
-        return navigate(PATHS.REPORTS.WRITE_OFF_DETAIL(report.id));
-      case "Ведомость":
-        return navigate(PATHS.REPORTS.DISTRIBUTION_DETAIL(report.id));
-      case "Инфописьмо":
-        return navigate(PATHS.REPORTS.INFO_LETTER_DETAIL(report.id));
-      case "Выемка":
+    switch (report.kind) {
+      case "writeoff":
+        return navigate(PATHS.REPORTS.WRITE_OFF_DETAIL(String(report.id)));
+      case "distribution":
+        return navigate(PATHS.REPORTS.DISTRIBUTION_DETAIL(String(report.id)));
+      case "info_letter":
+        return navigate(PATHS.REPORTS.INFO_LETTER_DETAIL(String(report.id)));
+      case "withdrawal":
       default:
-        return navigate(PATHS.REPORTS.WITHDRAWAL_DETAIL(report.id));
+        return navigate(PATHS.REPORTS.WITHDRAWAL_DETAIL(String(report.id)));
     }
   };
 
-  const data = report as typeof report & {
-    reasons?: string[];
-    setsCount?: number;
-  };
+  const typeLabel =
+    report.kind === "withdrawal"
+      ? "Выемка"
+      : report.kind === "distribution"
+        ? "Ведомость"
+        : report.kind === "info_letter"
+          ? "Инфописьмо"
+          : "Списание";
 
-  const showSets = (report.type === "Ведомость" || report.type === "Инфописьмо") && data.sets !== undefined;
+  const dateLabel =
+    report.kind === "withdrawal"
+      ? "Дата выемки"
+      : report.kind === "writeoff"
+        ? "Дата списания"
+        : "Дата раздачи";
+
+  const dateValue =
+    report.kind === "withdrawal"
+      ? report.withdrawal_date
+      : report.kind === "writeoff"
+        ? report.date
+        : report.distribution_date;
+
+  const weightValue =
+    report.kind === "withdrawal"
+      ? report.gross_weight
+      : report.kind === "writeoff"
+        ? report.weight
+        : report.total_weight;
+
+  const submittedValue =
+    report.kind === "withdrawal"
+      ? report.submitted_at
+      : report.kind === "writeoff"
+        ? report.submitted_at
+        : report.submitted_at;
+
+  const submittedLabel = submittedValue
+    ? new Date(submittedValue).toLocaleDateString("ru-RU")
+    : "—";
+
+  const statusLabel = submittedValue ? "Отчёт подан" : "Черновик";
 
   return (
     <div
@@ -47,61 +80,67 @@ export const ReportCard = ({ report }: { report: IReportsData }) => {
       className="flex shrink-0 flex-col gap-3 cursor-pointer items-start w-full h-fit px-3 py-3.75 bg-light-gray-1 rounded-xs font-caption-regular"
     >
       <div className="flex justify-between w-full">
-        <Badge label={report.type} bgColor="bg-light-gray-white" />
+        <Badge label={typeLabel} bgColor="bg-light-gray-white" />
         <Badge
-          label={report.status}
+          label={statusLabel}
           bgColor={
-            report.status == "Только просмотр"
-              ? "bg-light-gray-white"
-              : "bg-light-brand-green"
+            statusLabel === "Отчёт подан"
+              ? "bg-light-brand-green"
+              : "bg-light-gray-white"
           }
           labelColor={
-            report.status == "Только просмотр"
-              ? "text-light-gray-black"
-              : "text-light-gray-white"
+            statusLabel === "Отчёт подан"
+              ? "text-light-gray-white"
+              : "text-light-gray-black"
           }
         />
       </div>
 
-      {/* Блок Причин списания (только для Списания) */}
-      {report.type === "Списание" && data.reasons && data.reasons.length > 0 && (
+      {/* Причины списания */}
+      {report.kind === "writeoff" && report.reasons_display.length > 0 && (
         <div className="flex flex-col w-full gap-1.5">
           <p className="text-light-gray-5 text-left">Причина списания</p>
           <div className="flex flex-wrap gap-2 mt-0.5">
-            {data.reasons.map((reason: string, i: number) => (
+            {report.reasons_display.map((reason, i) => (
               <Badge key={i} label={reason} bgColor="bg-light-gray-white" />
             ))}
           </div>
         </div>
       )}
 
-      {/* Блок Адреса (только для Выемки) */}
-      {report.type === "Выемка" && report.address && (
+      {/* Адрес магазина (выемка) */}
+      {report.kind === "withdrawal" && (
         <div className="flex flex-col w-full">
-          <p className="font-bodytext-regular text-left">{report.address.label}</p>
-          <p className="text-light-gray-5 text-left">{report.address.description}</p>
+          <p className="font-bodytext-regular text-left">
+            {report.store_number} — {report.store_brand}
+          </p>
+          <p className="text-light-gray-5 text-left">{report.city}</p>
         </div>
       )}
 
-      {/* Блок Даты, Веса и Наборов */}
-      <div className="flex flex-col justify-between w-full ">
+      {/* Дата / вес / наборы */}
+      <div className="flex flex-col justify-between w-full">
         <div className="flex justify-between text-left text-light-gray-5">
-          {report.type && <p className="flex-1">{getDateLabel(report.type)}</p>}
-          <p className="flex-1 ">Вес</p>
-          {showSets && <p className="flex-1 ml-1.75">Наборы</p>}
+          <p className="flex-1">{dateLabel}</p>
+          <p className="flex-1">Вес</p>
+          {(report.kind === "distribution" || report.kind === "info_letter") && (
+            <p className="flex-1 ml-1.75">Наборы</p>
+          )}
         </div>
-        
         <div className="flex justify-between text-left">
-          <p className="flex-1 ">{report.date}</p>
-          <p className="flex-1 ">{report.weight}</p>
-          {showSets && <p className="flex-1 ml-1.75">{data.sets} шт</p>}
+          <p className="flex-1">{dateValue}</p>
+          <p className="flex-1">{weightValue} кг</p>
+          {(report.kind === "distribution" || report.kind === "info_letter") && (
+            <p className="flex-1 ml-1.75">{report.sets_count} шт</p>
+          )}
         </div>
       </div>
 
       {/* Подвал */}
       <div className="flex flex-col items-start text-start">
-        <p className="text-light-gray-5">Подан<span className="ml-0.5">{report.submitted}</span></p>
-        { report.edit_deadline && <p className="mt-0.5">Редактирование включительно до {report.edit_deadline}</p>}
+        <p className="text-light-gray-5">
+          Подан<span className="ml-0.5">{submittedLabel}</span>
+        </p>
       </div>
     </div>
   );

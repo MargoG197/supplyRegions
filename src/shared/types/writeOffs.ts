@@ -4,10 +4,10 @@
 
 /** POST /pwa/writeoffs/ — создание (WriteOffCreate) */
 export interface WriteOffCreateRequest {
-  date: string; // date
-  weight: string; // decimal
+  date: string;
+  weight: string;
   reasons: number[];
-  photo: string; // uri
+  photo: File[] | Blob[];
 }
 
 /** Ответ создания (WriteOffCreate с id) */

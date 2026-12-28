@@ -1,23 +1,35 @@
-
-import { mockReportsData } from "@/shared/types/constants";
+// src/widgets/WithdrawalReports/WithdrawalReports.tsx
 import { ReportCard } from "@/shared/ui/ReportCard";
 import { EmptyState } from "@/shared/ui/EmptyState";
-// interface ReportsProps {
-//   requests: RequestItem[];
-//   /** Режим работы: просмотр (клик открывает) или выбор (клик выбирает) */
-//   mode?: 'view' | 'select';
-//   /** Колбэк для режима 'select' (выбор карточки) */
-//   setRequests?: Dispatch<SetStateAction<RequestItem[]>>;
-//   /** Колбэк для режима 'view' (клик по карточке для открытия) */
-//   onCardClick?: (id: string) => void;
-// }
-
-
+import { useWithdrawals } from "@/entities/useWithdrawals";
+import { ReportCardSkeleton } from "@/shared/ui/ReportCardSkeleton";
 
 export const WithdrawalReports = () => {
-  const isListEmpty = !mockReportsData || mockReportsData.length === 0;
+  const { data, isLoading, isError } = useWithdrawals();
+  const list = data?.results ?? [];
 
-  if (isListEmpty) {
+  if (isLoading) {
+    return (
+      <div className="flex rounded-xs gap-4 flex-col justify-start items-start mb-13.5 overflow-auto px-4 py-5 bg-light-gray-white">
+        {Array.from({ length: 4 }).map((_, i) => (
+          <ReportCardSkeleton key={i} />
+        ))}
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <EmptyState
+        title="Не удалось загрузить отчёты"
+        subtitle="Попробуйте обновить страницу"
+        showButton={false}
+        className="min-h-full"
+      />
+    );
+  }
+
+  if (!list.length) {
     return (
       <EmptyState
         title="У вас пока нет отчётов"
@@ -30,8 +42,11 @@ export const WithdrawalReports = () => {
 
   return (
     <div className="flex rounded-xs gap-4 flex-col justify-start items-start mb-13.5 overflow-auto px-4 py-5 bg-light-gray-white">
-      {mockReportsData.map((data) => (
-        <ReportCard report={data} key={`${data.id}-withdrawals`} />
+      {list.map((w) => (
+        <ReportCard
+          key={`${w.id}-withdrawals`}
+          report={{ kind: "withdrawal", ...w }}
+        />
       ))}
     </div>
   );

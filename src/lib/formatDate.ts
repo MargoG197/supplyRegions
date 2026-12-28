@@ -16,3 +16,20 @@ export const formatDateInput = (value: string) => {
 
   return result;
 };
+
+
+
+ export function toIsoDate(ddmmyyyy: string): string {
+  const [d, m, y] = ddmmyyyy.split(".");
+  if (!d || !m || !y) return ddmmyyyy;
+  return `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}`;
+}
+
+/** YYYY-MM-DD -> ДД.ММ.ГГГГ */
+export function toDisplayDate(iso: string): string {
+  const [y, m, d] = iso.split("-");
+  if (!y || !m || !d) return iso;
+  return `${d}.${m}.${y}`;
+}
+
+

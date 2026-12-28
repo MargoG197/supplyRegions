@@ -134,6 +134,7 @@ export interface AdminApplicationsQuery {
 }
 
 export interface ApplicationsListParams {
+  status?: ApplicationStatus;
   ordering?: string;
   page?: number;
   search?: string;
